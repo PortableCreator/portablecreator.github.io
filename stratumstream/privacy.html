@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>StratumStream Privacy Policy</title>
 <meta name="description" content="Privacy policy for StratumStream. No analytics, no ads, no developer servers: the app talks only to the servers and shares you add.">
+<link rel="canonical" href="https://portablecreator.github.io/stratumstream/privacy.html">
+
+<!-- Open Graph / Social Meta -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portablecreator.github.io/stratumstream/privacy.html">
+<meta property="og:title" content="StratumStream Privacy Policy">
+<meta property="og:description" content="Privacy policy for StratumStream. No analytics, no ads, no developer servers: the app talks only to the servers and shares you add.">
+<meta property="og:image" content="https://portablecreator.github.io/assets/stratumstream-feature-graphic.png">
+
 <style>
   :root {
     color-scheme: light dark;
@@ -23,6 +32,14 @@
     font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   main { max-width: 46rem; margin: 0 auto; }
+  .top-nav {
+    margin: 0 0 1.25rem; font-size: .92rem;
+  }
+  .top-nav a {
+    display: inline-flex; align-items: center; gap: .35rem;
+    text-decoration: none; font-weight: 500;
+  }
+  .top-nav a:hover { text-decoration: underline; }
   h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .35rem; }
   h2 { font-size: 1.2rem; margin: 2.5rem 0 .75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
   h3 { font-size: 1rem; margin: 1.75rem 0 .5rem; }
@@ -44,11 +61,19 @@
   th, td { text-align: left; vertical-align: top; padding: .6rem .7rem; border-bottom: 1px solid var(--line); }
   th { font-weight: 600; }
   a { color: var(--accent); }
-  footer { margin-top: 3rem; color: var(--muted); font-size: .875rem; }
+  footer {
+    margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: .875rem;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem;
+  }
 </style>
 </head>
 <body>
 <main>
+
+<nav class="top-nav" aria-label="Breadcrumb">
+  <a href="https://portablecreator.github.io/stratumstream/">← Back to StratumStream</a>
+</nav>
 
 <h1>StratumStream Privacy Policy</h1>
 <p class="updated">Effective date: 4 December 2026</p>
@@ -173,7 +198,10 @@
 <p>Questions about this policy or about how StratumStream handles data:<br>
 PortableCreator, <a href="mailto:portablecreator@gmail.com">portablecreator@gmail.com</a></p>
 
-<footer>StratumStream · PortableCreator</footer>
+<footer>
+  <span>StratumStream · PortableCreator</span>
+  <a href="https://portablecreator.github.io/stratumstream/">StratumStream Home</a>
+</footer>
 </main>
 </body>
 </html>
