@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy | Stratum: Pro File Manager</title>
+<meta name="description" content="Privacy policy for Stratum: Pro File Manager. No data collection, no analytics, no ads. Your files, logins and keys stay on your device.">
+<style>
+  :root {
+    --bg: #16181c;
+    --surface: #1e2126;
+    --surface-raised: #24282e;
+    --border: #33383f;
+    --text: #d7dbe0;
+    --text-dim: #8b929c;
+    --heading: #f2f4f6;
+    --accent: #8fb4d9;       /* steel blue */
+    --accent-dim: #5a7d9e;
+    --mono-tag: #a8c6e2;
+    --good: #9fd0a5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16.5px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code, .mono {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  }
+
+  /* ── Titanium header band ─────────────────────────── */
+  header {
+    background: linear-gradient(170deg, #2c3138 0%, #22262b 45%, #191c20 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 56px 24px 44px;
+  }
+  .header-inner {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .app-mark {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .app-glyph {
+    width: 40px; height: 40px;
+    border-radius: 9px;
+    background: linear-gradient(160deg, #4a5560, #2b323a);
+    border: 1px solid #566170;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .app-glyph svg { display: block; }
+  .app-name {
+    color: var(--heading);
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: 0.01em;
+  }
+  .app-name span { color: var(--text-dim); font-weight: 400; }
+
+  h1 {
+    color: var(--heading);
+    font-size: clamp(28px, 5.5vw, 38px);
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+  .updated {
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .updated code { color: var(--mono-tag); font-size: 13px; }
+
+  .tldr {
+    margin-top: 26px;
+    background: rgba(143, 180, 217, 0.07);
+    border: 1px solid rgba(143, 180, 217, 0.22);
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-size: 15.5px;
+    color: var(--text);
+  }
+  .tldr strong { color: var(--heading); }
+
+  /* ── Main content ─────────────────────────────────── */
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 24px 80px;
+  }
+
+  section {
+    padding: 34px 0 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  section:last-of-type { border-bottom: none; }
+
+
+  h2 {
+    color: var(--heading);
+    font-size: 21px;
+    font-weight: 620;
+    letter-spacing: -0.01em;
+    margin-bottom: 14px;
+  }
+
+  p { margin-bottom: 14px; }
+  p:last-child { margin-bottom: 20px; }
+
+  ul {
+    list-style: none;
+    margin-bottom: 20px;
+  }
+  ul li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 11px;
+  }
+  ul li::before {
+    content: "▸";
+    position: absolute;
+    left: 2px;
+    color: var(--accent-dim);
+    font-size: 13px;
+    top: 2px;
+  }
+  ul.no-list li::before { content: "—"; color: var(--good); top: 0; }
+
+  li strong, p strong { color: var(--heading); font-weight: 600; }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover, a:focus-visible { text-decoration: underline; }
+  a:focus-visible { outline: 2px solid var(--accent-dim); outline-offset: 2px; border-radius: 2px; }
+
+  .perm-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 22px;
+    font-size: 15px;
+  }
+  .perm-table th, .perm-table td {
+    text-align: left;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .perm-table th {
+    background: var(--surface-raised);
+    color: var(--heading);
+    font-weight: 600;
+    font-size: 13.5px;
+    letter-spacing: 0.02em;
+  }
+  .perm-table td { background: var(--surface); }
+  .perm-table td:first-child code {
+    color: var(--mono-tag);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 24px 48px;
+    text-align: center;
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .perm-table, .perm-table thead, .perm-table tbody,
+    .perm-table tr, .perm-table th, .perm-table td { display: block; width: 100%; }
+    .perm-table thead { display: none; }
+    .perm-table tr { margin-bottom: 14px; border: 1px solid var(--border); }
+    .perm-table td { border: none; border-bottom: 1px solid var(--border); }
+    .perm-table td:last-child { border-bottom: none; }
+    .perm-table td:first-child { background: var(--surface-raised); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="app-mark">
+      <div class="app-glyph" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="3"  width="16" height="3.2" rx="1.1" fill="#aeb9c4"/>
+          <rect x="2" y="8.4" width="16" height="3.2" rx="1.1" fill="#7e8994"/>
+          <rect x="2" y="13.8" width="16" height="3.2" rx="1.1" fill="#59636d"/>
+        </svg>
+      </div>
+      <div class="app-name">Stratum <span>· Pro File Manager</span></div>
+    </div>
+
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: <code>December 9, 2026</code></p>
+
+    <div class="tldr">
+      <strong>The short version:</strong> Stratum collects nothing. There are no analytics, no ads,
+      no crash reporting, and no developer-operated servers. Your files, saved logins, keys and
+      settings stay on your device, except when <em>you</em> send them to a server <em>you</em>
+      configured, or when Android's own backup, if you have it turned on, copies some settings to
+      your Google account (see <a href="#backup">Backups</a>). Optional in-app purchases are
+      processed by Google Play, and Stratum never sees your payment details.
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section id="scope">
+    <h2>Who this policy covers</h2>
+    <p>Stratum: Pro File Manager (“Stratum,” “we,” “the app”) is developed by
+    <strong>PortableCreator</strong>. This policy explains what data the app accesses on your
+    device and how it is handled.</p>
+  </section>
+
+  <section id="access">
+    <h2>What Stratum accesses</h2>
+    <ul>
+      <li><strong>Files and folders</strong> on your device's storage, SD cards and USB drives,
+      which you browse, open, copy, move, rename, compress, extract or delete. The storage analyzer
+      reads file sizes and types to show what uses space; the results are shown on the device and
+      not sent anywhere.</li>
+      <li><strong>Server details you enter yourself</strong> for SMB, SFTP, FTP and SSH: name,
+      address, port, username, and a password or SSH key. They are used only to connect to the
+      servers you choose.</li>
+      <li><strong>SSH keys</strong> you generate (Ed25519, ECDSA or RSA) or import in the SSH key
+      manager.</li>
+      <li><strong>The list of installed apps</strong>, used for the Apps screen, APK backup, and the
+      storage analyzer's Apps row. If you grant Usage access (optional), the storage analyzer also
+      reads each app's data and cache size from Android. Stratum does not read your app usage
+      history.</li>
+      <li><strong>Your local network</strong>, when you search for SMB servers (Android's network
+      service discovery sends a query on your Wi-Fi) or connect to a server on your network. On
+      Android 17 and later, Android asks you for local network access first.</li>
+      <li><strong>Your fingerprint, face or screen lock</strong>, only through Android's own
+      unlock prompt for the Vault and the optional SSH security lock. Stratum receives only
+      whether the unlock succeeded, never any biometric data.</li>
+    </ul>
+  </section>
+
+  <section id="does-not">
+    <h2>What Stratum does not do</h2>
+    <ul class="no-list">
+      <li>Stratum does <strong>not collect, transmit, or sell any personal data</strong> to us or to
+      any third party. There is no analytics SDK, no advertising SDK, and no crash-reporting SDK
+      in the app. Stratum connects only to servers you configure, and to Google Play for
+      purchases.</li>
+      <li>Google Play's purchase library can send usage statistics to Google. Stratum
+      <strong>switches that reporting off</strong>, so no such statistics are sent. Purchases work
+      without it.</li>
+      <li>Stratum does <strong>not upload your files anywhere</strong>. Files only move between
+      locations you explicitly choose (for example, copying a file to a network server you
+      configured).</li>
+      <li>A <strong>shared link</strong> to a network file or folder (as a QR code, copied, or
+      through the share sheet) holds the server's address and the path only, never your
+      username or password.</li>
+    </ul>
+  </section>
+
+  <section id="credentials">
+    <h2>Saved logins and SSH keys</h2>
+    <ul>
+      <li><strong>Passwords, SSH key passphrases and SSH private keys are encrypted on the
+      device</strong> with AES-256-GCM, using a key held in the Android Keystore that cannot be
+      exported from the device. This key does not need an unlock, so saved connections work
+      without one. A saved login is sent only to the server you saved it for.</li>
+      <li>An imported key file is copied into Stratum in encrypted form; Stratum does not keep using
+      the original file. During a login, the decrypted key is written to a temporary file in
+      Stratum's private storage, readable only by Stratum, and deleted as soon as the login
+      ends.</li>
+      <li>Exporting a key, or installing its public key on a server, writes it only where you
+      choose.</li>
+      <li>A login typed for a link to a server you have not saved is kept in memory until the app
+      closes, and saved only if you choose Save connection.</li>
+      <li><strong>Direct link:</strong> network media normally reaches a player app through
+      Stratum's local proxy (below), which keeps your login inside Stratum. If you choose Direct
+      link for connections with a password, the link handed to the player app includes the saved
+      username and password, and Stratum warns you of this when you choose it.</li>
+    </ul>
+  </section>
+
+  <section id="ssh">
+    <h2>SSH terminal, keys and tunnels</h2>
+    <ul>
+      <li><strong>Terminal:</strong> what you type and what the server prints go only between your
+      device and that server. Command history is kept in memory for each terminal tab (up to 100
+      lines) and is never saved to storage.</li>
+      <li><strong>Terminal macros</strong> are saved in Stratum's settings on the device, without
+      encryption, and are included in Android's backup if you have it on (see
+      <a href="#backup">Backups</a>). Do not put passwords in a macro.</li>
+      <li><strong>Known hosts:</strong> the first time you connect to an SSH or SFTP server,
+      Stratum records its address and public host key in its private storage. Later connections
+      to that server are refused if its key changes, until you choose to forget the old key.</li>
+      <li><strong>Agent forwarding</strong> is off unless you turn it on for a connection, and it
+      offers only the keys you mark for forwarding. While the session is open the server can ask
+      Stratum to sign with those keys; the private keys themselves are never sent.</li>
+      <li><strong>SSH security lock</strong> (optional): when on, opening a terminal requires your
+      fingerprint, face or screen lock, and terminals lock again when Stratum goes to the
+      background.</li>
+      <li><strong>Tunnels:</strong> local and SOCKS tunnels listen on this device at 127.0.0.1
+      only, so only apps on this device can use them; other devices on your network cannot. A
+      remote tunnel listens on the server, at the address you enter (localhost by default), and
+      whether other machines can reach it there depends on the server's own settings. A
+      notification shows while any tunnel runs.</li>
+    </ul>
+  </section>
+
+  <section id="network">
+    <h2>Network connections</h2>
+    <ul>
+      <li><strong>SFTP and SSH</strong> connections are always encrypted. <strong>SMB</strong>
+      traffic is encrypted when the server requires encryption; otherwise it is signed against
+      tampering (unless you turn signing off for that connection) but not encrypted.<strong>FTP is not
+      encrypted</strong>: your FTP username, password and files travel in plain text, so use FTP
+      only on networks you trust.</li>
+      <li>A server-to-server FTP copy tells the two FTP servers you configured to send the file
+      directly to each other.</li>
+      <li><strong>Local streaming proxy:</strong> to play network media in another app, Stratum
+      runs a small HTTP server bound to 127.0.0.1, reachable only from apps on this device. Its
+      links contain a random identifier and the file name, never your login.</li>
+      <li>Stratum opens no network listener that other devices can reach.</li>
+    </ul>
+  </section>
+
+  <section id="purchases">
+    <h2>In-app purchases</h2>
+    <p>Stratum offers optional one-time purchases through Google Play's billing system:
+    SSH Terminal &amp; Key Management, Custom file operations, ZIP Password Protection, and the
+    Everything Bundle, which includes all three.</p>
+    <ul class="no-list">
+      <li><strong>Google Play processes the transaction and handles your payment information
+      directly.</strong> Stratum never sees or stores your card details or any other payment data.</li>
+      <li>Stratum only receives from Google Play which of these products you own, used solely to
+      unlock them on your device.</li>
+    </ul>
+  </section>
+
+  <section id="vault">
+    <h2>The encrypted Vault</h2>
+    <p>Files you choose to import into Stratum's Vault are encrypted on-device with
+    <strong>AES-256-GCM</strong>, using a key in the Android Keystore (in secure hardware on
+    devices that have it). The key can be used only after you unlock with your fingerprint, face
+    or screen lock, and each unlock lasts five minutes. The Vault requires a secure screen lock.
+    If Android erases the key, for example when you remove the screen lock, the Vault's files can
+    no longer be decrypted by anyone, Stratum included.</p>
+    <p>Opening a Vault file in another app streams it decrypted on demand through Stratum's
+    private content provider, to that app only; no decrypted copy is saved on the device. Copying
+    or moving a file out of the Vault writes it, decrypted, where you choose. If another app asks
+    Stratum to choose a file and you pick one from the Vault, a decrypted copy is placed in
+    Stratum's private cache for that app to read, and cleared after a day. Decrypted copies left
+    in the cache by older versions of Stratum are deleted when the app starts.</p>
+  </section>
+
+  <section id="clipboard">
+    <h2>Clipboard</h2>
+    <p>Text you copy in Stratum's text editor goes to Android's clipboard, where other apps can
+    read it, as with any copy. A copy larger than about one million characters is kept only in
+    Stratum's memory, never on disk, until your next copy or until the app closes. Files and
+    folders you copy or cut in the file manager are remembered in memory only.</p>
+  </section>
+
+  <section id="permissions">
+    <h2>Permissions</h2>
+    <table class="perm-table">
+      <thead>
+        <tr>
+          <th scope="col">Permission</th>
+          <th scope="col">Why Stratum needs it</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>MANAGE_EXTERNAL_STORAGE</code><br>(All Files Access)</td>
+          <td>Required for Stratum's core function: browsing and managing files anywhere on your
+          device's storage, not just app-specific folders.</td>
+        </tr>
+        <tr>
+          <td><code>POST_NOTIFICATIONS</code><br>(Notifications)</td>
+          <td>Shows progress for copy, move, extract and other file operations, and shows when
+          network streaming or an SSH tunnel is running. Optional.</td>
+        </tr>
+        <tr>
+          <td><code>POST_PROMOTED_NOTIFICATIONS</code><br>(Live Updates)</td>
+          <td>On Android 16 and later, lets transfer progress appear as a status bar chip. You can
+          turn it off in Android's settings.</td>
+        </tr>
+        <tr>
+          <td><code>FOREGROUND_SERVICE</code>,<br><code>FOREGROUND_SERVICE_DATA_SYNC</code></td>
+          <td>Keeps transfers, network streaming and SSH tunnels running while you use other
+          apps, with a notification showing.</td>
+        </tr>
+        <tr>
+          <td><code>WAKE_LOCK</code></td>
+          <td>Keeps the processor and Wi-Fi awake during a transfer so it is not cut off when the
+          screen turns off.</td>
+        </tr>
+        <tr>
+          <td><code>USE_BIOMETRIC</code></td>
+          <td>Unlocking the Vault and the optional SSH security lock. Android performs the check;
+          Stratum only learns whether it succeeded.</td>
+        </tr>
+        <tr>
+          <td><code>QUERY_ALL_PACKAGES</code><br>(Installed apps list)</td>
+          <td>Used only for the Apps screen, APK backup and the storage analyzer.</td>
+        </tr>
+        <tr>
+          <td><code>REQUEST_INSTALL_PACKAGES</code></td>
+          <td>Hands an APK you tap to Android's installer. Nothing is installed unless you allow
+          Stratum as a source in Android's settings and confirm the install.</td>
+        </tr>
+        <tr>
+          <td><code>PACKAGE_USAGE_STATS</code><br>(Usage access)</td>
+          <td>Optional, granted by you in Android's settings. Lets the storage analyzer show each
+          app's data and cache size. Stratum does not read app usage history.</td>
+        </tr>
+        <tr>
+          <td><code>INTERNET</code> / network state</td>
+          <td>Used only to connect to servers you configure yourself (SMB, SFTP, FTP, SSH), for
+          SSH tunnels, for Google Play purchases, and for the local HTTP proxy that streams
+          network media to players on your own device.</td>
+        </tr>
+        <tr>
+          <td><code>ACCESS_LOCAL_NETWORK</code><br>(Local network access)</td>
+          <td>On Android 17 and later, needed to search for and connect to servers on your local
+          network. Asked for only when a connection needs it.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="backup">
+    <h2>Backups</h2>
+    <p>If Android backup is turned on for your device, Android may copy Stratum's settings
+    (such as theme, view options and terminal macros) and its list of known SSH hosts to your
+    Google account, and restore them on a new device. This is Android's backup service, not a
+    Stratum server, and you control it in Android's settings. Saved connections, passwords, SSH
+    keys and the Vault are excluded from backup and device-to-device transfer.</p>
+  </section>
+
+  <section id="retention">
+    <h2>Data retention</h2>
+    <p>All app data (settings, saved network connections, SSH keys, known hosts, Vault contents)
+    is stored locally on your device. <strong>Uninstalling the app removes all of it.</strong>
+    Files you saved outside the app, such as APK backups, exported keys or files copied out of
+    the Vault, stay where you put them, and an Android backup stays in your Google account until
+    Android removes it. We do not operate any server that stores your data.</p>
+  </section>
+
+  <section id="changes">
+    <h2>Changes to this policy</h2>
+    <p>If this policy changes, the “Last updated” date at the top of this page will be revised.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Questions about this policy or about Stratum's data handling:
+    <a href="mailto:portablecreator@gmail.com">portablecreator@gmail.com</a></p>
+  </section>
+
+</main>
+
+<footer>
+  Stratum: Pro File Manager · PortableCreator
+</footer>
+
+</body>
+</html>
