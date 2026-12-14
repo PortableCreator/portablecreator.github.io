@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portablecreator.github.io/sitemap.xml
+Sitemap: https://portablecreator.github.io/stratum/sitemap.xml
