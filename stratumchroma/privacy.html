@@ -1,0 +1,233 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>StratumChroma Privacy Statement</title>
+<style>
+  /* Layout: Microsoft-style privacy statement. Title and date, intro, jump-link contents, then sections that each open with a summary and a "Learn more" expander. Colors are StratumChroma's own design tokens. */
+  :root {
+    --bg: #f4f3f0;
+    --panel: #ffffff;
+    --ink: #1c1d20;
+    --muted: #55585d;
+    --line: #d2cec7;
+    --accent: #9e4a00;
+    --accent-soft: #fbe6d0;
+    --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #191b1f; --panel: #23262b; --ink: #eceae6; --muted: #a6a9ae;
+      --line: #30343a; --accent: #f5a04a; --accent-soft: #3a2913;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #191b1f; --panel: #23262b; --ink: #eceae6; --muted: #a6a9ae;
+    --line: #30343a; --accent: #f5a04a; --accent-soft: #3a2913;
+    color-scheme: dark;
+  }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.65 var(--font-sans);
+    padding-inline: 16px;
+    padding-block: 48px 64px;
+  }
+  main { max-width: 44rem; margin-inline: auto; display: flex; flex-direction: column; gap: 32px; }
+
+  header { display: flex; flex-direction: column; gap: 10px; }
+  .app {
+    display: flex; align-items: center; gap: 10px;
+    font: 600 12px/1 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+  }
+  .mark {
+    width: 22px; height: 22px; border-radius: 4px; flex: none;
+    background: linear-gradient(180deg, var(--accent) 0 33%, var(--ink) 33% 66%, var(--muted) 66%);
+  }
+  h1 { font: 600 clamp(28px, 6vw, 40px)/1.15 var(--font-display); margin: 0; text-wrap: balance; }
+  .updated { margin: 0; font-weight: 600; color: var(--muted); font-size: 15px; }
+
+  .intro { display: flex; flex-direction: column; gap: 12px; }
+  p { margin: 0; max-width: 68ch; }
+
+  nav {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px 22px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .nav-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+  .nav-head h2 { font: 600 13px/1.2 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+  .toggle {
+    font: 600 14px/1 var(--font-sans); color: var(--accent); background: none; border: 0; padding: 4px 0; cursor: pointer;
+  }
+  .toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  nav ol { margin: 0; padding-left: 1.4em; columns: 2 16rem; column-gap: 32px; }
+  nav li { break-inside: avoid; padding-block: 2px; }
+
+  section { display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+  section h2 { font: 600 22px/1.3 var(--font-display); margin: 0; text-wrap: balance; }
+  h3 { font: 600 17px/1.35 var(--font-sans); margin: 0; }
+  .sub { display: flex; flex-direction: column; gap: 6px; }
+
+  details { border-left: 3px solid var(--accent-soft); padding-left: 16px; }
+  summary {
+    cursor: pointer; font-weight: 600; color: var(--accent); width: fit-content;
+    list-style-position: outside;
+  }
+  summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  .more { display: flex; flex-direction: column; gap: 10px; padding-top: 8px; }
+  ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; }
+  li b { font-weight: 600; }
+  code { font: 14px var(--font-mono); background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 1px 5px; }
+  a { color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  .email { font-weight: 600; user-select: all; overflow-wrap: anywhere; }
+</style>
+
+<main>
+  <header>
+    <div class="app"><span class="mark" aria-hidden="true"></span>StratumChroma</div>
+    <h1>StratumChroma Privacy Statement</h1>
+    <p class="updated">Last Updated: December 2026</p>
+  </header>
+
+  <div class="intro">
+    <p>Your privacy is important to us. This privacy statement explains what personal data StratumChroma processes, how it is processed, and for what purposes.</p>
+    <p>StratumChroma is a desktop app for Windows and Linux by PortableCreator that converts images into color-separated SVG files and multicolor 3D models (3MF and STL files) for 3D printing. It runs entirely on your computer. The short version: StratumChroma does not collect, transmit, sell or share any personal data, and it does not connect to the internet.</p>
+  </div>
+
+  <nav aria-labelledby="contents">
+    <div class="nav-head">
+      <h2 id="contents">Contents</h2>
+      <button type="button" class="toggle" id="toggle-all">Collapse all</button>
+    </div>
+    <ol>
+      <li><a href="#collect">Personal data we collect</a></li>
+      <li><a href="#use">How we use personal data</a></li>
+      <li><a href="#disclose">Reasons we disclose personal data</a></li>
+      <li><a href="#control">How to access and control your personal data</a></li>
+      <li><a href="#cookies">Cookies and similar technologies</a></li>
+      <li><a href="#children">Collection of data from children</a></li>
+      <li><a href="#storage">Storage and processing of personal data</a></li>
+      <li><a href="#advertising">Advertising</a></li>
+      <li><a href="#other">Other important privacy information</a></li>
+    </ol>
+  </nav>
+
+  <section id="collect">
+    <h2>Personal data we collect</h2>
+    <p>PortableCreator does not collect any personal data through StratumChroma. The app works only with the files you open and save on your own computer, and nothing is sent to us or to anyone else.</p>
+    <details open>
+      <summary>Learn more</summary>
+      <div class="more">
+        <ul>
+          <li><b>Images you open.</b> When you open or drop an image, StratumChroma reads it from your computer and processes it in memory to produce a preview, an SVG and a 3D model. Images are not uploaded anywhere.</li>
+          <li><b>Files you save.</b> When you save a project (<code>.scproj</code>) or export an SVG or a model (<code>.svg</code>, <code>.3mf</code>, <code>.stl</code>), the app writes the file to the location you choose. A project file contains copies of the images in it and your settings.</li>
+          <li><b>Recent projects list.</b> To show your recent projects, the app keeps a small file in its own data folder on your computer. For each project it stores the file's location, the project name and a small preview thumbnail.</li>
+          <li><b>App settings.</b> A few choices that apply to the app rather than to a project, such as whether the first-run tour has been seen and whether the rulers are shown, are kept in your user account's preferences on your computer.</li>
+          <li><b>No other data.</b> The app does not collect your name, email address, location, contacts, device identifiers, usage statistics or diagnostic data. It has no user accounts.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section id="use">
+    <h2>How we use personal data</h2>
+    <p>StratumChroma uses the images and settings you give it only to show you a preview and to build the SVG or 3D model you ask for, on your computer.</p>
+    <details open>
+      <summary>Learn more</summary>
+      <div class="more">
+        <p>The recent projects list is used only to show your recent projects when the app starts, and the app settings only to start the app the way you left it. None of this information is used for analytics, profiling, advertising or any purpose other than the feature you are using.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="disclose">
+    <h2>Reasons we disclose personal data</h2>
+    <p>We do not disclose personal data, because StratumChroma collects none.</p>
+    <details open>
+      <summary>Learn more</summary>
+      <div class="more">
+        <p>StratumChroma does not sell, rent, share or transfer any information to third parties. Your images, projects and exported models leave your computer only if you choose to send them somewhere yourself.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="control">
+    <h2>How to access and control your personal data</h2>
+    <p>Everything StratumChroma stores is on your own computer, and you are in full control of it.</p>
+    <details open>
+      <summary>Learn more</summary>
+      <div class="more">
+        <ul>
+          <li>You can view, move or delete your saved projects and exported models at any time, like any other file.</li>
+          <li>You can delete the recent projects list from the app's data folder at any time.</li>
+          <li>On Windows, uninstalling the app from the Microsoft Store removes its data folder and its settings, including the recent projects list.</li>
+          <li>On Linux, uninstalling a package leaves files in your home folder alone, as Linux packages do. To remove them, delete <code>~/.config/stratumchroma</code> (the recent projects list) and <code>~/.java/.userPrefs/com/portablecreator/stratumchroma</code> (the app settings).</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section id="cookies">
+    <h2>Cookies and similar technologies</h2>
+    <p>StratumChroma does not use cookies, web beacons or similar tracking technologies.</p>
+  </section>
+
+  <section id="children">
+    <h2>Collection of data from children</h2>
+    <p>StratumChroma does not knowingly collect personal data from anyone, including children under 13, because it collects no personal data at all.</p>
+  </section>
+
+  <section id="storage">
+    <h2>Storage and processing of personal data</h2>
+    <p>All processing happens locally on your computer. StratumChroma has no servers and does not store your data anywhere else.</p>
+    <details open>
+      <summary>Learn more</summary>
+      <div class="more">
+        <p>StratumChroma does not send or receive data over the internet. If the app contains a link and you click it, the link opens in your web browser, and that website's own privacy policy applies.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="advertising">
+    <h2>Advertising</h2>
+    <p>StratumChroma does not show advertising and does not use your data for advertising.</p>
+  </section>
+
+  <section id="other">
+    <h2>Other important privacy information</h2>
+    <div class="sub">
+      <h3>Microsoft Store</h3>
+      <p>Microsoft handles downloading, installing and updating StratumChroma through the Microsoft Store. Microsoft may collect information such as install, update and crash data under the <a href="https://www.microsoft.com/en-us/privacy/privacystatement">Microsoft Privacy Statement</a>. PortableCreator does not receive personal data about you from Microsoft through the app.</p>
+    </div>
+    <div class="sub">
+      <h3>Changes to this privacy statement</h3>
+      <p>If a future version changes how StratumChroma handles information, for example by adding an optional online feature, we will update this privacy statement and its "Last Updated" date before that version is released.</p>
+    </div>
+    <div class="sub">
+      <h3>How to contact us</h3>
+      <p>If you have a privacy question or concern, contact PortableCreator at <span class="email">portablecreator@gmail.com</span>.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Expand all / Collapse all, as on Microsoft's statement. Everything starts open.
+  const toggle = document.getElementById('toggle-all')
+  const all = () => [...document.querySelectorAll('details')]
+  const sync = () => { toggle.textContent = all().every((d) => d.open) ? 'Collapse all' : 'Expand all' }
+  toggle.addEventListener('click', () => {
+    const open = !all().every((d) => d.open)
+    all().forEach((d) => { d.open = open })
+    sync()
+  })
+  all().forEach((d) => d.addEventListener('toggle', sync))
+</script>
+
+</body></html>
