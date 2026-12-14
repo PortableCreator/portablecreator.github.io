@@ -216,14 +216,20 @@
       gap: 6px;
     }
 
+    .status-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 10px 16px;
+      padding: 10px 15px;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       transition: background-color 0.15s ease;
       text-decoration: none !important;
     }
@@ -241,6 +247,10 @@
       background-color: var(--surface-alt);
       color: var(--text);
       border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: #202f46;
     }
 
     .card-actions {
@@ -270,8 +280,8 @@
       <div class="brand">PortableCreator</div>
       <nav class="nav-links" aria-label="Apps">
         <a href="./stratum/">Stratum</a>
-        <a href="#stratumstream">StratumStream</a>
         <a href="./stratumchroma/">StratumChroma</a>
+        <a href="./stratumstream/">StratumStream</a>
       </nav>
     </div>
   </header>
@@ -307,35 +317,8 @@
                 </ul>
               </div>
               <div class="card-actions">
-                <a class="btn btn-primary" href="./stratum/">Stratum Page</a>
+                <a class="btn btn-primary" href="./stratum/">Project Page</a>
                 <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.portablecreator.stratum" target="_blank" rel="noopener">Google Play</a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article id="stratumstream" class="app-card">
-          <div>
-            <div class="card-media">
-              <img src="./assets/stratumstream-feature-graphic.png" alt="StratumStream — Every video you own. One player. This device, Network shares, Plex, Jellyfin, Emby" />
-            </div>
-            <div class="card-body">
-              <div>
-                <div class="app-top">
-                  <h2>StratumStream</h2>
-                  <span class="platform-pill">Android</span>
-                </div>
-                <p>
-                  Play videos from this device, network shares, and Plex, Jellyfin, or Emby servers in one place—with unified continue watching, direct play first, and LGPL-2.1-or-later licensing.
-                </p>
-                <ul>
-                  <li>Local folders, SMB, NFS, WebDAV, FTP &amp; HTTP shares</li>
-                  <li>Plex, Jellyfin &amp; Emby support with Media3 and libmpv</li>
-                  <li>No account with us, no ads, no analytics, no tracking</li>
-                </ul>
-              </div>
-              <div class="card-actions">
-                <a class="btn btn-secondary" href="mailto:portablecreator@gmail.com?subject=StratumStream">Contact Support</a>
               </div>
             </div>
           </div>
@@ -370,10 +353,40 @@
                   <li>Up to 8 image layers, keychain/badge shapes, and depth mode</li>
                   <li>Works offline, with no account and no data collection</li>
                 </ul>
+                <p class="status-note">GitHub page upcoming.</p>
               </div>
               <div class="card-actions">
-                <a class="btn btn-primary" href="./stratumchroma/">StratumChroma Page</a>
-                <a class="btn btn-secondary" href="https://apps.microsoft.com/detail/9PKN94RJB7VN" target="_blank" rel="noopener">Get on Microsoft Store</a>
+                <a class="btn btn-primary" href="https://portablecreator.github.io/stratumchroma/">Project Page</a>
+                <a class="btn btn-secondary" href="https://apps.microsoft.com/detail/9PKN94RJB7VN" target="_blank" rel="noopener">Microsoft Store</a>
+                <a class="btn btn-secondary" href="ms-windows-store://pdp/?productid=9PKN94RJB7VN">Store App</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article id="stratumstream" class="app-card">
+          <div>
+            <div class="card-media">
+              <img src="./assets/stratumstream-feature-graphic.png" alt="StratumStream — Every video you own. One player. This device, Network shares, Plex, Jellyfin, Emby" />
+            </div>
+            <div class="card-body">
+              <div>
+                <div class="app-top">
+                  <h2>StratumStream</h2>
+                  <span class="platform-pill">Android</span>
+                </div>
+                <p>
+                  Play videos from this device, network shares, and Plex, Jellyfin, or Emby servers in one place—with unified continue watching, direct play first, and LGPL-2.1-or-later licensing.
+                </p>
+                <ul>
+                  <li>Local folders, SMB, NFS, WebDAV, FTP &amp; HTTP shares</li>
+                  <li>Plex, Jellyfin &amp; Emby support with Media3 and libmpv</li>
+                  <li>No account with us, no ads, no analytics, no tracking</li>
+                </ul>
+                <p class="status-note">Store and release links coming at a later date.</p>
+              </div>
+              <div class="card-actions">
+                <a class="btn btn-primary" href="https://portablecreator.github.io/stratumstream/">Project Page</a>
               </div>
             </div>
           </div>
@@ -385,7 +398,11 @@
   <footer>
     <div class="container footer-inner">
       <span>PortableCreator &bull; <a href="mailto:portablecreator@gmail.com">portablecreator@gmail.com</a></span>
-      <span><a href="./stratum/">Stratum</a> &bull; <a href="./stratum/privacy.html">Stratum Privacy</a></span>
+      <span>
+        <a href="./stratum/">Stratum</a> &bull;
+        <a href="./stratumchroma/">StratumChroma</a> &bull;
+        <a href="./stratumstream/">StratumStream</a>
+      </span>
     </div>
   </footer>
 </body>
