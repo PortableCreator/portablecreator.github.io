@@ -3,3 +3,5 @@ Allow: /
 
 Sitemap: https://portablecreator.github.io/sitemap.xml
 Sitemap: https://portablecreator.github.io/stratum/sitemap.xml
+Sitemap: https://portablecreator.github.io/stratumchroma/sitemap.xml
+Sitemap: https://portablecreator.github.io/stratumstream/sitemap.xml
