@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StratumStream — One Home for All Your Videos</title>
+  <meta name="description" content="Play videos from this device, network shares, and Plex, Jellyfin or Emby. Direct play first, HDR10 & Dolby Vision, zero tracking, open source." />
+  <link rel="canonical" href="https://portablecreator.github.io/stratumstream/" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://portablecreator.github.io/stratumstream/" />
+  <meta property="og:title" content="StratumStream: Video Player — One Home for All Your Videos" />
+  <meta property="og:description" content="Play videos from local folders, SMB/NFS/WebDAV/FTP/HTTP shares, and your own Plex, Jellyfin, and Emby servers. Zero tracking, open source." />
+  <meta property="og:image" content="https://portablecreator.github.io/assets/stratumstream-feature-graphic.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://portablecreator.github.io/stratumstream/" />
+  <meta name="twitter:title" content="StratumStream: Video Player" />
+  <meta name="twitter:description" content="One player for your device folders, network shares, and Plex, Jellyfin or Emby servers. Direct play first, HDR10 & Dolby Vision, zero tracking." />
+  <meta name="twitter:image" content="https://portablecreator.github.io/assets/stratumstream-feature-graphic.png" />
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cinema: {
+              bg: '#0B0E14',
+              surface: '#131822',
+              elevated: '#1A2130',
+              border: '#232C3D',
+              cyan: '#38BDF8',
+              amber: '#F59E0B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0B0E14;
+      color: #F1F5F9;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Cinema Glow */
+    .hero-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.14) 0%, rgba(245, 158, 11, 0.05) 45%, rgba(11, 14, 20, 0) 75%);
+    }
+
+    /* Subtle Glass Card */
+    .glass-card {
+      background: rgba(19, 24, 34, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.12);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.32);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0E14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232C3D;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-400/25 selection:text-sky-200">
+
+  <!-- Toast Notification (replaces alert) -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 rounded-xl bg-slate-900/95 border border-sky-400/30 px-4 py-3 text-sm text-slate-100 shadow-2xl backdrop-blur-md">
+    <span class="h-2 w-2 rounded-full bg-sky-400 animate-pulse"></span>
+    <span id="toast-message">Notification</span>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 border-b border-white/5 bg-[#0B0E14]/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <!-- Brand Mark -->
+      <a href="https://portablecreator.github.io/stratumstream/" class="flex items-center gap-3 group">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform">
+          <!-- Custom Stratum Layers + Play SVG -->
+          <svg class="h-5 w-5 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"></polygon>
+            <line x1="3" y1="6" x2="3" y2="18" stroke="currentColor"></line>
+          </svg>
+        </div>
+        <div>
+          <span class="text-base font-bold tracking-tight text-white">StratumStream</span>
+          <span class="ml-1.5 hidden rounded-md bg-white/5 px-1.5 py-0.5 font-mono text-[11px] text-slate-400 sm:inline-block">v0.3.0</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#sources" class="hover:text-sky-400 transition-colors">Sources</a>
+        <a href="#playback" class="hover:text-sky-400 transition-colors">Playback Engine</a>
+        <a href="#platforms" class="hover:text-sky-400 transition-colors">Android &amp; Windows</a>
+        <a href="#privacy" class="hover:text-sky-400 transition-colors">Privacy &amp; Open Source</a>
+      </nav>
+
+      <!-- CTA -->
+      <div class="flex items-center gap-2.5">
+        <a href="#download" class="rounded-xl bg-sky-400 px-4 py-2 text-xs sm:text-sm font-semibold text-slate-950 shadow-lg shadow-sky-400/20 hover:bg-sky-300 transition-colors">
+          Get the App
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative hero-glow pt-12 pb-16 sm:pt-16 sm:pb-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mx-auto max-w-3xl text-center">
+        <!-- Quick Trust Pills -->
+        <div class="mb-6 flex flex-wrap items-center justify-center gap-2">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-sky-400/25 bg-sky-400/10 px-3 py-1 text-xs font-medium text-sky-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            Direct Play First
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/25 bg-amber-400/10 px-3 py-1 text-xs font-medium text-amber-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Zero Tracking
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Open Source (LGPL-2.1)
+          </span>
+        </div>
+
+        <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+          One home for <span class="bg-gradient-to-r from-sky-300 via-sky-400 to-amber-300 bg-clip-text text-transparent">all your videos.</span>
+        </h1>
+        <p class="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg lg:text-xl">
+          Play videos from folders on this device, shares on your NAS, and your own <strong class="font-semibold text-white">Plex</strong>, <strong class="font-semibold text-white">Jellyfin</strong>, or <strong class="font-semibold text-white">Emby</strong> servers. Everything shows in one place, and a title stored in more than one place shows once.
+        </p>
+
+        <!-- Platform Store Badges -->
+        <div id="download" class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <!-- Google Play Link -->
+          <a
+            href="https://play.google.com/store/apps/details?id=com.portablecreator.stratumstream"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto flex items-center justify-center gap-3 rounded-2xl border border-white/15 bg-[#131822] px-5 py-3.5 text-left hover:border-sky-400/50 hover:bg-[#1A2130] transition-all shadow-xl"
+          >
+            <svg class="h-7 w-7 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+            </svg>
+            <div>
+              <div class="text-[10px] font-medium uppercase tracking-wider text-slate-400">Android App on</div>
+              <div class="text-sm font-bold text-white">Google Play</div>
+            </div>
+          </a>
+
+          <!-- Microsoft Store Button -->
+          <button onclick="showStoreNotice('Microsoft Store (Windows 10/11)', 'StratumStream v0.3.0 for Windows 10 & 11 (x64 & ARM64). Includes automatic Windows HDR toggling and media key integration.')" class="w-full sm:w-auto flex items-center justify-center gap-3 rounded-2xl border border-white/15 bg-[#131822] px-5 py-3.5 text-left hover:border-amber-400/50 hover:bg-[#1A2130] transition-all shadow-xl">
+            <svg class="h-7 w-7 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M2 3h9v9H2V3zm11 0h9v9h-9V3zM2 14h9v7H2v-7zm11 0h9v7h-9v-7z"/>
+            </svg>
+            <div>
+              <div class="text-[10px] font-medium uppercase tracking-wider text-slate-400">Windows 10/11 (x64 &amp; ARM64)</div>
+              <div class="text-sm font-bold text-white">Microsoft Store</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero Feature Graphic Showcase -->
+      <div class="mt-12 sm:mt-16">
+        <div class="relative mx-auto max-w-4xl overflow-hidden rounded-2xl sm:rounded-3xl border border-white/10 bg-[#131822] p-1.5 sm:p-2 shadow-2xl shadow-black/80">
+          <div class="relative aspect-[1024/500] w-full overflow-hidden rounded-xl sm:rounded-2xl bg-[#0B0E14]">
+            <img
+              id="hero-feature-img"
+              src="https://portablecreator.github.io/assets/stratumstream-feature-graphic.png"
+              alt="StratumStream feature graphic showing dark interface and unified media library"
+              class="h-full w-full object-cover"
+              onerror="handleHeroImageFallback(this)"
+            />
+            <!-- Fallback container rendered only if the remote feature graphic cannot load -->
+            <div id="hero-fallback" class="hidden h-full w-full flex-col justify-between bg-gradient-to-br from-[#0F172A] via-[#0B0E14] to-[#1E1B4B] p-6 sm:p-10">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-400 text-slate-950 font-bold">▶</div>
+                  <div>
+                    <div class="text-lg font-bold text-white">StratumStream</div>
+                    <div class="text-xs text-slate-400">Local • SMB/NFS • Plex • Jellyfin • Emby</div>
+                  </div>
+                </div>
+                <span class="rounded-full border border-sky-400/30 bg-sky-400/10 px-3 py-1 font-mono text-xs text-sky-300">DIRECT PLAY • HDR10</span>
+              </div>
+              <div class="grid grid-cols-3 sm:grid-cols-4 gap-3 sm:gap-4 my-auto pt-4">
+                <div class="rounded-xl border border-white/10 bg-slate-900/90 p-3">
+                  <div class="aspect-video rounded-lg bg-gradient-to-tr from-sky-900/60 to-indigo-800/40 mb-2 flex items-end p-2">
+                    <div class="h-1 w-full rounded-full bg-slate-700"><div class="h-1 w-2/3 rounded-full bg-sky-400"></div></div>
+                  </div>
+                  <div class="text-xs font-semibold text-white truncate">Sintel (4K HDR10)</div>
+                  <div class="text-[10px] text-slate-400">Jellyfin • Direct Play</div>
+                </div>
+                <div class="rounded-xl border border-white/10 bg-slate-900/90 p-3">
+                  <div class="aspect-video rounded-lg bg-gradient-to-tr from-amber-900/50 to-slate-800 mb-2 flex items-end p-2">
+                    <div class="h-1 w-full rounded-full bg-slate-700"><div class="h-1 w-1/3 rounded-full bg-amber-400"></div></div>
+                  </div>
+                  <div class="text-xs font-semibold text-white truncate">Tears of Steel</div>
+                  <div class="text-[10px] text-slate-400">NAS SMB Share • MKV</div>
+                </div>
+                <div class="rounded-xl border border-white/10 bg-slate-900/90 p-3">
+                  <div class="aspect-video rounded-lg bg-gradient-to-tr from-emerald-900/50 to-slate-800 mb-2 flex items-end p-2">
+                    <div class="h-1 w-full rounded-full bg-slate-700"><div class="h-1 w-4/5 rounded-full bg-emerald-400"></div></div>
+                  </div>
+                  <div class="text-xs font-semibold text-white truncate">Big Buck Bunny</div>
+                  <div class="text-[10px] text-slate-400">Local Folder • 60fps</div>
+                </div>
+                <div class="hidden sm:block rounded-xl border border-white/10 bg-slate-900/90 p-3">
+                  <div class="aspect-video rounded-lg bg-gradient-to-tr from-purple-900/50 to-slate-800 mb-2 flex items-end p-2">
+                    <div class="h-1 w-full rounded-full bg-slate-700"><div class="h-1 w-1/2 rounded-full bg-sky-400"></div></div>
+                  </div>
+                  <div class="text-xs font-semibold text-white truncate">Spring (Open Movie)</div>
+                  <div class="text-[10px] text-slate-400">Plex Server • Opus 5.1</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: One Home For All Your Videos -->
+  <section id="sources" class="border-t border-white/5 py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400">Unified Library</span>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">One home for all your videos</h2>
+        <p class="mt-3 text-base text-slate-400">
+          Combine local folders, network shares, and personal media servers into one seamless interface without duplicate clutter.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-6 sm:grid-cols-2">
+        <!-- Card 1: Continue Watching -->
+        <div class="glass-card rounded-2xl p-6 sm:p-7">
+          <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-400/10 text-sky-400">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+          </div>
+          <h3 class="mt-5 text-lg font-bold text-white">Continue watching across sources</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+            Home opens with what you are currently watching, followed by next episodes, On deck, and rows for each pinned library across every server and folder you add. A movie or show stored in multiple places shows once—and if the server you last used goes offline, StratumStream offers to resume from another copy.
+          </p>
+        </div>
+
+        <!-- Card 2: Local Libraries -->
+        <div class="glass-card rounded-2xl p-6 sm:p-7">
+          <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-400/10 text-amber-400">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <h3 class="mt-5 text-lg font-bold text-white">Local libraries, organised like a media server</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+            Add a <span class="text-white font-medium">Movies</span>, <span class="text-white font-medium">TV shows</span>, or <span class="text-white font-medium">Other videos</span> folder. StratumStream follows Plex-style folder naming and uses only the posters, subtitles, and metadata already inside your folders and files—zero online lookups. Files that don’t follow naming conventions still appear cleanly under Folders.
+          </p>
+        </div>
+
+        <!-- Card 3: Network Shares -->
+        <div class="glass-card rounded-2xl p-6 sm:p-7">
+          <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-400">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>
+            </svg>
+          </div>
+          <h3 class="mt-5 text-lg font-bold text-white">Network shares, no mounting</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+            Play directly from <span class="font-mono text-xs text-emerald-300">SMB</span>, <span class="font-mono text-xs text-emerald-300">NFS</span>, <span class="font-mono text-xs text-emerald-300">WebDAV</span>, <span class="font-mono text-xs text-emerald-300">FTP</span>, and <span class="font-mono text-xs text-emerald-300">HTTP</span> shares without OS drive mounting. Local shares and servers are discovered automatically, and files are read sequentially with a small read-ahead to keep network overhead low.
+          </p>
+        </div>
+
+        <!-- Card 4: Plex, Jellyfin & Emby -->
+        <div class="glass-card rounded-2xl p-6 sm:p-7">
+          <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-purple-400/10 text-purple-400">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3 class="mt-5 text-lg font-bold text-white">Your Plex, Jellyfin &amp; Emby servers</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+            Sign in to your own or shared servers. Plex sign-in uses a secure code at <span class="font-mono text-xs text-purple-300">plex.tv/link</span> so you never type your Plex password into the app. Switch profiles on multi-user servers, set remote streaming quality limits, and sync offline watch progress automatically once back online.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Playback Engine & Interactive Media Inspector -->
+  <section id="playback" class="border-t border-white/5 bg-[#0D1119] py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-amber-400">Playback Engine</span>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">Direct play first. Built for cinema fidelity.</h2>
+          <p class="mt-3 text-base text-slate-400">
+            Before the first frame renders, StratumStream checks your file against your device’s hardware capabilities—never transcoding video on your phone or PC.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Player & Media Inspector Preview -->
+      <div class="mt-10 rounded-3xl border border-white/10 bg-[#131822] p-4 sm:p-6 shadow-2xl">
+        <div class="grid gap-6 lg:grid-cols-12 items-center">
+          <!-- Simulated Cinema Frame -->
+          <div class="lg:col-span-7 relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900 via-[#0B0E14] to-sky-950/40 aspect-video flex flex-col justify-between p-4 sm:p-5">
+            <!-- Top OSD -->
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-white">Sintel (2010) — Open Movie</div>
+                <div class="text-[11px] text-slate-400">Chapter 3: The Dragon • 4K HEVC Main 10</div>
+              </div>
+              <span class="rounded-lg border border-sky-400/30 bg-sky-400/15 px-2.5 py-1 font-mono text-[11px] font-medium text-sky-300">
+                DIRECT PLAY
+              </span>
+            </div>
+
+            <!-- Center Skip Chip & Dual Subtitle Demo -->
+            <div class="my-auto flex flex-col items-center justify-center text-center gap-3">
+              <div id="subtitle-preview-box" class="space-y-1.5 transition-all">
+                <p id="sub-primary" class="inline-block rounded-md bg-black/75 px-3 py-1 text-sm sm:text-base font-medium text-white shadow">
+                  "I've been searching for him across the mountains."
+                </p>
+                <p id="sub-secondary" class="block mx-auto w-fit rounded-md bg-black/75 px-2.5 py-0.5 text-xs sm:text-sm text-amber-200/95 shadow">
+                  « Je le cherche à travers les montagnes. »
+                </p>
+              </div>
+            </div>
+
+            <!-- Bottom Scrub Bar with Chapters & Skip Chip -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] text-slate-300">04:18 / 14:48</span>
+                <button onclick="triggerSkipDemo()" class="rounded-lg border border-white/20 bg-white/10 hover:bg-white/20 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md transition">
+                  Skip Intro →
+                </button>
+              </div>
+              <!-- Scrub Bar with Chapter Ticks -->
+              <div class="relative h-1.5 w-full rounded-full bg-white/15">
+                <div class="h-1.5 w-[32%] rounded-full bg-sky-400"></div>
+                <span title="Chapter 1" class="absolute top-0 left-[15%] h-1.5 w-0.5 bg-slate-950"></span>
+                <span title="Chapter 2" class="absolute top-0 left-[48%] h-1.5 w-0.5 bg-slate-950"></span>
+                <span title="Chapter 3" class="absolute top-0 left-[78%] h-1.5 w-0.5 bg-slate-950"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Media Information Side Sheet (Interactive Controls) -->
+          <div class="lg:col-span-5 rounded-2xl border border-white/10 bg-[#0B0E14]/90 p-5">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+              <div class="flex items-center gap-2">
+                <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                <h3 class="text-sm font-bold text-white">Media Information Inspector</h3>
+              </div>
+              <span class="font-mono text-[11px] text-slate-400">Real-time stats</span>
+            </div>
+
+            <dl class="mt-4 space-y-2.5 text-xs">
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-400">Playback Method</dt>
+                <dd class="font-mono font-medium text-emerald-400">Direct Play (No Transcode)</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-400">Decoder Engine</dt>
+                <dd id="inspector-engine" class="font-mono text-slate-200">Media3 Hardware / libmpv</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-400">Video &amp; Dynamic Range</dt>
+                <dd class="font-mono text-sky-300">HEVC 3840×2160 • HDR10</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-400">Audio Stream</dt>
+                <dd class="font-mono text-slate-200">FLAC 5.1 (Direct)</dd>
+              </div>
+            </dl>
+
+            <!-- Interactive Toggles for Demo -->
+            <div class="mt-5 pt-4 border-t border-white/10 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-slate-300">Dual Subtitles (libmpv)</span>
+                <button id="toggle-dual-sub" onclick="toggleDualSubtitles()" class="rounded-lg border border-sky-400/30 bg-sky-400/15 px-2.5 py-1 text-xs font-semibold text-sky-300 hover:bg-sky-400/25 transition">
+                  2 Active
+                </button>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-slate-300">Subtitle Size</span>
+                <div class="flex gap-1">
+                  <button onclick="setSubSize('text-xs sm:text-sm', this)" class="sub-size-btn rounded px-2 py-0.5 text-[11px] bg-white/5 text-slate-400 hover:text-white">S</button>
+                  <button onclick="setSubSize('text-sm sm:text-base', this)" class="sub-size-btn rounded px-2 py-0.5 text-[11px] bg-sky-400 text-slate-950 font-bold">M</button>
+                  <button onclick="setSubSize('text-base sm:text-lg', this)" class="sub-size-btn rounded px-2 py-0.5 text-[11px] bg-white/5 text-slate-400 hover:text-white">L</button>
+                  <button onclick="setSubSize('text-lg sm:text-xl', this)" class="sub-size-btn rounded px-2 py-0.5 text-[11px] bg-white/5 text-slate-400 hover:text-white">XL</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Core Playback Feature Pillars -->
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="glass-card rounded-2xl p-5">
+          <h3 class="text-base font-bold text-white">Direct Play First</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-300">
+            Inspects file codecs and hardware decoders before frame one. Plays natively whenever possible, or asks your server to convert as little as possible (such as audio only). Never transcodes video on your device.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5">
+          <h3 class="text-base font-bold text-white">Hardware HDR10 &amp; Dolby Vision</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-300">
+            Android uses Media3 hardware decoders with automatic fallback to libmpv for exotic formats (plus per-title engine switching). Windows uses hardware-decoded libmpv and toggles Windows HDR on and off automatically.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5">
+          <h3 class="text-base font-bold text-white">Skip Intro, Credits &amp; Up Next</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-300">
+            Reads intro and credits markers from your server or chapter names in local files—set to auto-skip, show a Skip button, or off. At credits, Up Next counts down smoothly to the next episode.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5">
+          <h3 class="text-base font-bold text-white">Subtitles, Audio &amp; Sync</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-300">
+            Pick audio and subtitle tracks before pressing play or set global language preferences. Four subtitle sizes, letterbox bar placement, two subtitles at once (libmpv), and audio/subtitle sync delay controls.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Platform-Specific Ergonomics (Interactive Tab Switcher) -->
+  <section id="platforms" class="border-t border-white/5 py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400">Native Ergonomics</span>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">Tailored for touch and desktop</h2>
+        </div>
+
+        <!-- Platform Switcher Tabs -->
+        <div role="tablist" aria-label="Platform features" class="inline-flex rounded-xl border border-white/10 bg-[#131822] p-1 self-start">
+          <button
+            id="tab-android"
+            role="tab"
+            aria-selected="true"
+            onclick="switchPlatformTab('android')"
+            class="rounded-lg bg-sky-400 px-4 py-2 text-xs sm:text-sm font-bold text-slate-950 transition-all"
+          >
+            Android
+          </button>
+          <button
+            id="tab-windows"
+            role="tab"
+            aria-selected="false"
+            onclick="switchPlatformTab('windows')"
+            class="rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all"
+          >
+            Windows 10/11
+          </button>
+        </div>
+      </div>
+
+      <!-- Android Panel -->
+      <div id="panel-android" class="mt-8 grid gap-6 md:grid-cols-3">
+        <div class="glass-card rounded-2xl p-6">
+          <div class="text-xs font-mono uppercase text-sky-400">Touch Gestures</div>
+          <h3 class="mt-2 text-lg font-bold text-white">Intuitive swipe &amp; tap controls</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Swipe horizontally to seek, swipe vertically on the left for brightness and on the right for volume, and double-tap either side to skip.
+          </p>
+        </div>
+        <div class="glass-card rounded-2xl p-6">
+          <div class="text-xs font-mono uppercase text-sky-400">Multitasking</div>
+          <h3 class="mt-2 text-lg font-bold text-white">Mini-player &amp; Picture-in-Picture</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Swipe down during playback to keep watching in an in-app mini-player while browsing seasons, or pop out into system Picture-in-Picture. Headset and Bluetooth buttons work seamlessly.
+          </p>
+        </div>
+        <div class="glass-card rounded-2xl p-6">
+          <div class="text-xs font-mono uppercase text-sky-400">Adaptive UI</div>
+          <h3 class="mt-2 text-lg font-bold text-white">Phones, tablets &amp; foldables</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Responsive layout adapts automatically with a navigation sidebar on larger screens and unfolded foldables. Includes Light, Dark, and System themes.
+          </p>
+        </div>
+      </div>
+
+      <!-- Windows Panel (Hidden by default) -->
+      <div id="panel-windows" class="mt-8 hidden grid gap-6 md:grid-cols-3">
+        <div class="glass-card rounded-2xl p-6">
+          <div class="text-xs font-mono uppercase text-amber-400">HDR Automation</div>
+          <h3 class="mt-2 text-lg font-bold text-white">Automatic Windows HDR switching</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            On HDR-capable monitors, StratumStream automatically enables Windows HDR when an HDR10 or Dolby Vision video starts and turns it back off when playback ends.
+          </p>
+        </div>
+        <div class="glass-card rounded-2xl p-6">
+          <div class="text-xs font-mono uppercase text-amber-400">Desktop Precision</div>
+          <h3 class="mt-2 text-lg font-bold text-white">Keyboard, mouse &amp; media overlay</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Arrow keys skip cleanly, the cursor auto-hides alongside player controls, the volume button opens a slider with mute, and hardware media keys integrate with the Windows media overlay.
+          </p>
+        </div>
+        <div class="glass-card rounded-2xl p-6">
+          <div class="text-xs font-mono uppercase text-amber-400">x64 &amp; ARM64</div>
+          <h3 class="mt-2 text-lg font-bold text-white">Direct3D 11 hardware decoding</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Powered by hardware-accelerated libmpv over Direct3D 11 on Windows 10 and Windows 11 (x64 and ARM64), with credential encryption tied to your Windows user account.
+          </p>
+        </div>
+      </div>
+
+      <!-- Shared Controls Strip -->
+      <div class="mt-6 rounded-2xl border border-white/10 bg-[#131822]/60 px-6 py-4 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-300">
+        <span class="font-semibold text-white">Included on both Android &amp; Windows:</span>
+        <div class="flex flex-wrap gap-x-5 gap-y-2">
+          <span>• Chapters on scrub bar &amp; side list</span>
+          <span>• Variable playback speed</span>
+          <span>• Aspect ratio controls</span>
+          <span>• Sleep timer</span>
+          <span>• Lock controls &amp; Media Info sheet</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Private by Design & Open Source -->
+  <section id="privacy" class="border-t border-white/5 bg-[#0D1119] py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">Private by Design &amp; Open Source</span>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">Your library is nobody else’s business.</h2>
+          <p class="mt-4 text-base leading-relaxed text-slate-300">
+            StratumStream requires no account with us, contains zero ads, and includes no analytics or tracking SDKs.
+          </p>
+
+          <ul class="mt-6 space-y-3.5 text-sm text-slate-300">
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-400">✓</span>
+              <span>Connects <strong class="text-white">strictly</strong> to the servers and shares you add (and <code class="font-mono text-xs text-sky-300">plex.tv</code> if you link a Plex account).</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-400">✓</span>
+              <span>Saved server credentials are encrypted natively on-device using the Android Keystore or Windows Data Protection (DPAPI) tied to your user account.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-400">✓</span>
+              <span>Local folder permissions are requested only when you add a folder on your device so StratumStream can read your videos alongside local posters and subtitles.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Open Source & Licensing Card -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8">
+          <div class="flex items-center justify-between">
+            <span class="rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 font-mono text-xs font-semibold text-emerald-300">
+              LGPL-2.1-or-later
+            </span>
+            <span class="font-mono text-xs text-slate-400">App v0.3.0</span>
+          </div>
+          <h3 class="mt-5 text-xl font-bold text-white">Free &amp; Open Source Software</h3>
+          <p class="mt-3 text-sm leading-relaxed text-slate-300">
+            StratumStream is licensed under the <strong class="text-white">GNU Lesser General Public License v2.1 or later</strong> (Windows builds bundle <code class="font-mono text-xs text-slate-200">libmpv-2.dll</code> under LGPL-3.0-or-later). Purchasing StratumStream on Google Play or the Microsoft Store directly funds independent development.
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a
+              href="https://privacy-policy.tail3d58e.ts.net/stratumstream"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/10 transition"
+            >
+              Privacy Policy ↗
+            </a>
+            <a
+              href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/10 transition"
+            >
+              LGPL-2.1 License ↗
+            </a>
+            <a
+              href="mailto:portablecreator@gmail.com"
+              class="inline-flex items-center gap-2 rounded-xl border border-sky-400/30 bg-sky-400/10 px-4 py-2.5 text-xs font-semibold text-sky-300 hover:bg-sky-400/20 transition"
+            >
+              portablecreator@gmail.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer & Legal Disclaimer -->
+  <footer class="border-t border-white/10 bg-[#080A0F] py-12 text-xs text-slate-400">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <span class="font-bold text-sm text-white">StratumStream</span>
+          <span>•</span>
+          <span>© 2026 PortableCreator</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-5">
+          <a href="https://portablecreator.github.io/stratumstream/" class="hover:text-white transition">Home</a>
+          <a href="https://privacy-policy.tail3d58e.ts.net/stratumstream" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Privacy Policy</a>
+          <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">LGPL-2.1 License</a>
+          <a href="mailto:portablecreator@gmail.com" class="hover:text-white transition">Support</a>
+        </div>
+      </div>
+
+      <p class="leading-relaxed text-slate-500 border-t border-white/5 pt-6">
+        StratumStream is an independent app. It is not made by, affiliated with, or endorsed by Plex, Jellyfin, or Emby. You need your own media, network shares, or server access; no content is included. Plex, Jellyfin, and Emby are trademarks of their respective owners.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // Handle fallback if the remote feature graphic is unavailable offline
+    function handleHeroImageFallback(imgElement) {
+      imgElement.classList.add('hidden');
+      const fallback = document.getElementById('hero-fallback');
+      if (fallback) {
+        fallback.classList.remove('hidden');
+        fallback.classList.add('flex');
+      }
+    }
+
+    // Toast Notification Helper (never uses alert())
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 4500);
+    }
+
+    // Store Badge Interaction
+    function showStoreNotice(storeName, details) {
+      showToast(`${storeName}: ${details}`);
+    }
+
+    // Interactive Dual Subtitle Toggle in Playback Preview
+    let dualSubEnabled = true;
+    function toggleDualSubtitles() {
+      dualSubEnabled = !dualSubEnabled;
+      const secondarySub = document.getElementById('sub-secondary');
+      const btn = document.getElementById('toggle-dual-sub');
+      if (dualSubEnabled) {
+        secondarySub.classList.remove('hidden');
+        btn.textContent = '2 Active';
+      } else {
+        secondarySub.classList.add('hidden');
+        btn.textContent = '1 Active';
+      }
+    }
+
+    // Interactive Subtitle Size Switcher
+    function setSubSize(sizeClasses, clickedBtn) {
+      const primary = document.getElementById('sub-primary');
+      primary.className = `inline-block rounded-md bg-black/75 px-3 py-1 font-medium text-white shadow ${sizeClasses}`;
+
+      document.querySelectorAll('.sub-size-btn').forEach(btn => {
+        btn.className = 'sub-size-btn rounded px-2 py-0.5 text-[11px] bg-white/5 text-slate-400 hover:text-white';
+      });
+      clickedBtn.className = 'sub-size-btn rounded px-2 py-0.5 text-[11px] bg-sky-400 text-slate-950 font-bold';
+    }
+
+    // Simulated Skip Intro Action
+    function triggerSkipDemo() {
+      showToast('Skipped intro chapter → Jumped to 05:12');
+    }
+
+    // Platform Tab Switcher (Android vs Windows)
+    function switchPlatformTab(platform) {
+      const isAndroid = platform === 'android';
+      const tabAndroid = document.getElementById('tab-android');
+      const tabWindows = document.getElementById('tab-windows');
+      const panelAndroid = document.getElementById('panel-android');
+      const panelWindows = document.getElementById('panel-windows');
+
+      tabAndroid.setAttribute('aria-selected', isAndroid ? 'true' : 'false');
+      tabWindows.setAttribute('aria-selected', !isAndroid ? 'true' : 'false');
+
+      if (isAndroid) {
+        tabAndroid.className = 'rounded-lg bg-sky-400 px-4 py-2 text-xs sm:text-sm font-bold text-slate-950 transition-all';
+        tabWindows.className = 'rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all';
+        panelAndroid.classList.remove('hidden');
+        panelWindows.classList.add('hidden');
+      } else {
+        tabWindows.className = 'rounded-lg bg-amber-400 px-4 py-2 text-xs sm:text-sm font-bold text-slate-950 transition-all';
+        tabAndroid.className = 'rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all';
+        panelWindows.classList.remove('hidden');
+        panelAndroid.classList.add('hidden');
+      }
+    }
+  </script>
+</body>
+</html>
