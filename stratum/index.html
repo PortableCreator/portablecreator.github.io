@@ -3,466 +3,486 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stratum: Pro File Manager — Android, Tablet &amp; ChromeOS</title>
-  <meta name="description" content="Private file manager for NAS, SMB, SFTP &amp; FTP shares, with an encrypted vault, SSH/SFTP terminal and tunnels, and a custom copy engine." />
+  <title>Stratum: Pro File Manager — SMB, SFTP, Encrypted Vault &amp; SSH for Android &amp; ChromeOS</title>
+  <meta name="description" content="Private dual-pane file manager for Android, tablets, and ChromeOS. Connect to NAS, SMB, SFTP, and FTP shares, secure files in an AES-256 encrypted vault, and run SSH terminals and tunnels. No ads, no trackers, no subscriptions." />
+  <meta name="keywords" content="Android file manager, SMB file manager Android, SFTP client Android, encrypted file vault Android, SSH terminal Android, dual pane file manager, ChromeOS file manager, NAS file browser" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://portablecreator.github.io/stratum/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Stratum: Pro File Manager" />
+  <meta property="og:title" content="Stratum: Pro File Manager — SMB, SFTP, Encrypted Vault &amp; SSH" />
+  <meta property="og:description" content="Private dual-pane file manager for Android, tablets, and ChromeOS with SMB 3.1.1, SFTP, FTP, AES-256-GCM encrypted vault, and SSH tunnels. No ads or subscriptions." />
+  <meta property="og:url" content="https://portablecreator.github.io/stratum/" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Stratum: Pro File Manager — Android, Tablet &amp; ChromeOS" />
+  <meta name="twitter:description" content="Manage local storage, NAS/SMB/SFTP shares, AES-256 encrypted vaults, and SSH tunnels with one-time unlocks and zero tracking." />
+
+  <!-- Structured Data (Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Stratum: Pro File Manager",
+    "operatingSystem": "Android, ChromeOS",
+    "applicationCategory": "UtilitiesApplication",
+    "identifier": "com.portablecreator.stratum",
+    "url": "https://portablecreator.github.io/stratum/",
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.portablecreator.stratum",
+    "description": "Private dual-pane file manager for Android phones, tablets, and ChromeOS supporting NAS, SMB, SFTP, and FTP shares, an on-device AES-256-GCM encrypted vault, and an optional SSH/SFTP terminal with port forwarding.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "Free core file manager with optional one-time in-app unlocks (no subscriptions)."
+    },
+    "featureList": [
+      "Dual-pane and multi-tab file workspace",
+      "SMB 2 to 3.1.1, SFTP, and FTP network storage client",
+      "Hardware-accelerated SMB signing and SSH key authentication",
+      "On-device AES-256-GCM encrypted vault with Android Keystore",
+      "Multithreaded background copy engine with SHA-256 and XXH3 verification",
+      "Interactive SSH terminal, command macros, and port forwarding tunnels",
+      "Storage analyzer, duplicate finder, and regex batch renamer"
+    ],
+    "author": {
+      "@type": "Organization",
+      "name": "PortableCreator",
+      "email": "portablecreator@gmail.com"
+    }
+  }
+  </script>
+
   <style>
     :root {
-      --bg: #0b111a;
-      --surface: #121b28;
-      --surface-alt: #182334;
-      --border: #24334a;
-      --text: #e6edf5;
-      --muted: #93a4b8;
-      --accent: #4da3ff;
-      --accent-hover: #74b8ff;
-      --gold: #f5b942;
-      --green: #38c172;
-      --radius: 14px;
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-alt: #1f2630;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #9da7b3;
+      --accent: #58a6ff;
+      --accent-hover: #79c0ff;
+      --free-bg: #122d1f;
+      --free-text: #56d364;
+      --pro-bg: #2a2112;
+      --pro-text: #e3b341;
+      --radius: 12px;
+      --max-w: 1080px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
 
     body {
+      margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); text-decoration: underline; }
 
     .container {
-      max-width: 1060px;
+      width: 100%;
+      max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 20px;
     }
 
+    /* Top Nav */
     header {
-      padding: 24px 0;
       border-bottom: 1px solid var(--border);
+      background: rgba(13, 17, 23, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(8px);
     }
 
-    .nav {
+    .nav-bar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
+      justify-content: space-between;
       gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
     }
 
     .brand {
-      font-size: 1.2rem;
       font-weight: 700;
-      letter-spacing: 0.03em;
+      font-size: 1.05rem;
       color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 10px;
     }
 
-    .brand-badge {
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(77, 163, 255, 0.14);
-      color: var(--accent);
-      border: 1px solid rgba(77, 163, 255, 0.3);
+    .brand span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
     }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 10px;
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
       font-weight: 600;
-      font-size: 0.95rem;
-      transition: background-color 0.15s ease, transform 0.15s ease;
-      text-decoration: none !important;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--accent);
+      text-decoration: none;
     }
 
     .btn-primary {
-      background-color: var(--accent);
-      color: #071019;
+      background: var(--accent);
+      color: #08111e;
+      border-color: var(--accent);
     }
 
     .btn-primary:hover {
-      background-color: var(--accent-hover);
-      transform: translateY(-1px);
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #08111e;
     }
 
-    .btn-secondary {
-      background-color: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      background-color: var(--surface-alt);
-    }
-
+    /* Hero */
     .hero {
-      padding: 72px 0 56px;
-      text-align: center;
+      padding: 56px 0 44px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .hero-eyebrow {
-      display: inline-block;
-      font-size: 0.82rem;
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      font-size: 0.8rem;
       font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 14px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
     }
 
-    .hero h1 {
-      font-size: clamp(2rem, 4.4vw, 3.1rem);
-      line-height: 1.15;
-      font-weight: 800;
+    h1 {
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      line-height: 1.18;
+      margin: 0 0 16px;
       letter-spacing: -0.02em;
-      max-width: 820px;
-      margin: 0 auto 20px;
     }
 
     .hero p {
-      font-size: 1.08rem;
+      font-size: 1.1rem;
       color: var(--muted);
-      max-width: 720px;
-      margin: 0 auto 32px;
+      max-width: 760px;
+      margin: 0 0 26px;
     }
 
-    .hero-actions {
+    .cta-group {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .section {
-      padding: 52px 0;
+    /* Sections */
+    section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
     }
 
-    .section-header {
-      margin-bottom: 28px;
-    }
-
-    .section-header h2 {
+    h2 {
       font-size: 1.65rem;
-      font-weight: 700;
-      margin-bottom: 8px;
+      margin: 0 0 8px;
     }
 
-    .section-header p {
+    .section-lead {
       color: var(--muted);
-      max-width: 700px;
+      margin: 0 0 28px;
+      max-width: 740px;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
     }
 
     .card {
-      background-color: var(--surface);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      padding: 20px;
     }
 
-    .card-top {
+    .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      margin-bottom: 10px;
     }
 
     .card h3 {
-      font-size: 1.08rem;
-      font-weight: 700;
+      margin: 0;
+      font-size: 1.1rem;
     }
 
-    .tag-pro {
-      font-size: 0.7rem;
+    .badge {
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--gold);
-      border: 1px solid rgba(245, 185, 66, 0.45);
-      background: rgba(245, 185, 66, 0.1);
-      padding: 2px 8px;
-      border-radius: 999px;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 6px;
       white-space: nowrap;
     }
 
-    .tag-free {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--green);
-      border: 1px solid rgba(56, 193, 114, 0.4);
-      background: rgba(56, 193, 114, 0.1);
-      padding: 2px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
+    .badge-free { background: var(--free-bg); color: var(--free-text); }
+    .badge-pro { background: var(--pro-bg); color: var(--pro-text); }
 
-    .card p, .card li {
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .card ul {
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 2px;
-    }
-
-    .panel {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      margin-top: 20px;
-    }
-
-    .panel h3 {
-      font-size: 1.2rem;
-      margin-bottom: 8px;
-    }
-
-    .panel > p {
+    .card p, .card ul {
+      margin: 0;
       color: var(--muted);
       font-size: 0.95rem;
     }
 
-    .tunnel-list {
+    .card ul {
+      padding-left: 18px;
+    }
+
+    .card li + li {
+      margin-top: 6px;
+    }
+
+    .card-link {
+      margin-top: 14px !important;
+    }
+
+    /* Tunnel Code Cards */
+    .tunnel-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 14px;
       margin-top: 18px;
     }
 
-    .tunnel-item {
-      background-color: var(--bg);
+    .code-box {
+      background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 14px 16px;
     }
 
-    .tunnel-item strong {
+    .code-box strong {
       display: block;
-      font-size: 0.95rem;
-      margin-bottom: 4px;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
     }
 
-    .tunnel-item code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem;
-      color: var(--accent);
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      color: var(--accent-hover);
     }
 
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-top: 18px;
-    }
-
-    .price-item {
-      background-color: var(--bg);
+    /* FAQ */
+    details {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 16px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
     }
 
-    .price-item strong {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 0.98rem;
+    summary {
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    .price-item p {
+    details p {
+      margin: 10px 0 0;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.95rem;
     }
 
-    .cta-box {
-      background: linear-gradient(135deg, var(--surface-alt), var(--surface));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 40px 28px;
-      text-align: center;
-      margin: 28px 0 60px;
-    }
-
-    .cta-box h2 {
-      font-size: 1.6rem;
-      margin-bottom: 10px;
-    }
-
-    .cta-box p {
-      color: var(--muted);
-      max-width: 580px;
-      margin: 0 auto 24px;
-    }
-
+    /* Footer */
     footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0;
+      padding: 32px 0 48px;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
     }
 
-    .footer-inner {
+    .footer-row {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
-      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="container nav">
+    <div class="container nav-bar">
       <div class="brand">
-        Stratum: Pro File Manager <span class="brand-badge">Android • Tablets • ChromeOS</span>
+        Stratum: Pro File Manager
+        <span>Android • Tablets • ChromeOS</span>
       </div>
-      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.portablecreator.stratum" target="_blank" rel="noopener">
-        Get it on Google Play
-      </a>
+      <nav aria-label="Primary Navigation">
+        <a href="#features">Features</a>
+        <a href="#ssh-tunnels">SSH Tunnels</a>
+        <a href="#unlocks">One-Time Unlocks</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.portablecreator.stratum" rel="noopener">Get it on Google Play</a>
+      </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main>
+    <!-- Hero -->
     <section class="hero">
-      <span class="hero-eyebrow">No Ads • No Trackers • No Account</span>
-      <h1>Private file manager for NAS, SMB, SFTP &amp; FTP shares, with an encrypted vault.</h1>
-      <p>
-        Manage phone storage, SD cards, USB drives, and network shares with dual-pane browsing, hardware-accelerated SMB signing, a custom transfer engine, and an optional SSH/SFTP terminal with tunnels and key management.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.portablecreator.stratum" target="_blank" rel="noopener">
-          Install on Google Play
-        </a>
-        <a class="btn btn-secondary" href="#features">Explore Features</a>
-        <a class="btn btn-secondary" href="#pricing">One-Time Unlocks</a>
+      <div class="container">
+        <div class="pill-row">
+          <span class="pill">No Ads</span>
+          <span class="pill">No Trackers</span>
+          <span class="pill">No Account Required</span>
+          <span class="pill">One-Time Unlocks</span>
+        </div>
+        <h1>Private Android &amp; ChromeOS File Manager for NAS, SMB, SFTP, FTP &amp; Encrypted Vaults</h1>
+        <p>
+          Manage internal phone storage, SD cards, USB OTG drives, and remote network shares in a fast dual-pane workspace—complete with hardware-accelerated SMB signing, an AES-256-GCM encrypted vault, a multithreaded transfer engine, and an integrated SSH terminal with port forwarding.
+        </p>
+        <div class="cta-group">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.portablecreator.stratum" rel="noopener">Install on Google Play</a>
+          <a class="btn" href="#features">Explore Features</a>
+          <a class="btn" href="#unlocks">View One-Time Unlocks</a>
+        </div>
       </div>
     </section>
 
-    <section id="features" class="section">
-      <div class="section-header">
+    <!-- Core & Power-User Features -->
+    <section id="features">
+      <div class="container">
         <h2>Core &amp; Power-User Capabilities</h2>
-        <p>Built for local and remote file workflows, with one-time unlocks instead of subscriptions.</p>
-      </div>
-
-      <div class="grid">
-        <article class="card">
-          <div class="card-top">
-            <h3>Dual-Pane &amp; Multi-Tab Workspace</h3>
-            <span class="tag-free">Free</span>
-          </div>
-          <p>
-            Work across dual panes with multiple tabs per pane, drag files between panes, or use a clipboard that persists across tab switches.
-          </p>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <h3>Network Storage (SMB, SFTP, FTP)</h3>
-            <span class="tag-free">Free</span>
-          </div>
-          <ul>
-            <li>Connect to NAS drives, Windows shares (SMB 2 to 3.1.1), SFTP, and FTP servers, including links and QR codes without embedded passwords.</li>
-            <li>SMB signing is on by default using your phone's hardware crypto; SFTP supports password or SSH key login (including keys on SD cards or USB drives).</li>
-            <li>Stream videos directly and open network files in other apps without exposing saved credentials.</li>
-          </ul>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <h3>Encrypted Vault</h3>
-            <span class="tag-free">Free</span>
-          </div>
-          <p>
-            Encrypts files on-device with AES-256-GCM using a key in the Android Keystore, unlocked with biometrics or PIN and streamed on demand without saving decrypted copies.
-          </p>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <h3>Background Transfers &amp; Custom Copy Engine</h3>
-            <span class="tag-pro">Premium</span>
-          </div>
-          <ul>
-            <li>Reorderable queue with pause, resume, cancel, undo, free-space checks, checksums (MD5, SHA-256), and in-place same-drive moves.</li>
-            <li><strong>Custom file operations (Premium):</strong> multithreaded transfers, server-side SMB copies and FTP-to-FTP (FXP) copies where allowed, read-back verification (CRC32, SHA-256, XXH3), and conflict set-aside / paste-what-fits.</li>
-          </ul>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <h3>SSH Terminal, Tunnels &amp; Key Manager</h3>
-            <span class="tag-pro">Premium</span>
-          </div>
-          <ul>
-            <li>Interactive SSH client in a tab with command macros, SSH agent forwarding, and optional biometric/screen lock.</li>
-            <li>Generate, import, and install Ed25519, ECDSA, and RSA keys.</li>
-            <li>Local and remote port forwarding plus a SOCKS proxy.</li>
-          </ul>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <h3>Archives, Analyzer, Editor &amp; Themes</h3>
-            <span class="tag-free">Free</span>
-          </div>
-          <ul>
-            <li>Browse <code>.zip</code> and <code>.tar</code> archives on network shares without downloading first; create password-protected ZIPs with <strong>ZIP Password Protection (Premium)</strong>.</li>
-            <li>Inspect space usage, duplicates, large files, and files untouched for a long time; batch rename with regex, counters, or text editing and live preview.</li>
-            <li>Code/text editor with syntax highlighting and JSON formatting, plus Material You, custom accents, Light, Dark, and Titanium themes.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="panel">
-        <h3>SSH Tunnels &amp; Forwarding Examples</h3>
-        <p>
-          Configure and toggle forwarding rules over your SSH/SFTP session, guarded by an optional fingerprint or screen lock:
+        <p class="section-lead">
+          Built for local and remote file workflows across Android phones, large-screen tablets, and Chromebooks—with permanent one-time unlocks instead of recurring subscriptions.
         </p>
-        <div class="tunnel-list">
-          <div class="tunnel-item">
+
+        <div class="grid">
+          <article class="card">
+            <div class="card-header">
+              <h3>Dual-Pane &amp; Multi-Tab Workspace</h3>
+              <span class="badge badge-free">Free</span>
+            </div>
+            <p>
+              Browse side-by-side panes with multiple tabs per pane, drag and drop files directly across local and network folders, and use a persistent clipboard across tab switches.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3>Network Storage (SMB, SFTP, FTP)</h3>
+              <span class="badge badge-free">Free</span>
+            </div>
+            <ul>
+              <li>Connect to NAS drives, Windows shares (SMB 2 to 3.1.1), SFTP, and FTP servers, including share links and QR codes without embedded passwords.</li>
+              <li>SMB signing is enabled by default using hardware crypto; SFTP supports password or SSH key login (including keys stored on SD cards or USB drives).</li>
+              <li>Stream videos directly and open network files in external apps without exposing saved credentials.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3>AES-256-GCM Encrypted Vault</h3>
+              <span class="badge badge-free">Free</span>
+            </div>
+            <p>
+              Encrypt sensitive files on-device with AES-256-GCM backed by keys in the Android Keystore. Unlock with biometrics or PIN and stream media on demand without leaving decrypted copies on disk.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3>Background Transfers &amp; Custom Copy Engine</h3>
+              <span class="badge badge-pro">Premium</span>
+            </div>
+            <ul>
+              <li><strong>Free queue tools:</strong> Reorderable transfer queue with pause, resume, cancel, undo, free-space checks, MD5/SHA-256 checksums, and instant same-drive moves.</li>
+              <li><strong>Custom file operations (Premium):</strong> Multithreaded transfers, server-side SMB copies, FTP-to-FTP (FXP) transfers, read-back verification (CRC32, SHA-256, XXH3), and conflict set-aside / paste-what-fits.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3>SSH Terminal, Tunnels &amp; Key Manager</h3>
+              <span class="badge badge-pro">Premium</span>
+            </div>
+            <ul>
+              <li>Interactive SSH client inside a workspace tab with command macros, SSH agent forwarding, and optional biometric or screen lock.</li>
+              <li>Generate, import, and deploy Ed25519, ECDSA, and RSA SSH keys.</li>
+              <li>Configure local port forwarding, remote port forwarding, and a local SOCKS5 proxy.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3>Archives, Storage Analyzer &amp; Code Editor</h3>
+              <span class="badge badge-free">Free</span>
+            </div>
+            <ul>
+              <li>Browse <code>.zip</code> and <code>.tar</code> archives directly over network shares without downloading first; create encrypted ZIPs with <strong>ZIP Password Protection (Premium)</strong>.</li>
+              <li>Analyze disk usage, find duplicate or stale files, and batch-rename with regex, counters, and live previews.</li>
+              <li>Built-in code and text editor with syntax highlighting, JSON formatting, Material You theming, and Light, Dark, and Titanium modes.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SSH Tunnels -->
+    <section id="ssh-tunnels">
+      <div class="container">
+        <h2>SSH Tunnels &amp; Port Forwarding Examples</h2>
+        <p class="section-lead">
+          Configure and toggle forwarding rules directly over your active SSH or SFTP session, protected by an optional fingerprint or screen lock.
+        </p>
+
+        <div class="tunnel-grid">
+          <div class="code-box">
             <strong>Local Port Forwarding</strong>
             <code>localhost:5432 &rarr; localhost:5432</code>
           </div>
-          <div class="tunnel-item">
+          <div class="code-box">
             <strong>SOCKS Proxy</strong>
             <code>SOCKS proxy on localhost:1080</code>
           </div>
-          <div class="tunnel-item">
+          <div class="code-box">
             <strong>Remote Port Forwarding</strong>
             <code>server:8080 &rarr; localhost:8080</code>
           </div>
@@ -470,56 +490,102 @@
       </div>
     </section>
 
-    <section id="pricing" class="section">
-      <div class="section-header">
-        <h2>One-Time Unlocks, No Subscription</h2>
-        <p>
-          Core file management, the Vault, the storage analyzer, and SMB, SFTP (with SSH key login), and FTP connections are free. Optional one-time purchases unlock extra power-user tools via Google Play:
+    <!-- One-Time Unlocks -->
+    <section id="unlocks">
+      <div class="container">
+        <h2>One-Time Unlocks, Zero Subscriptions</h2>
+        <p class="section-lead">
+          Core dual-pane file management, the AES-256 Vault, the storage analyzer, and SMB, SFTP (with SSH key login), and FTP connections are completely free. Optional one-time Google Play purchases unlock advanced workflows permanently:
         </p>
-      </div>
 
-      <div class="pricing-grid">
-        <div class="price-item">
-          <strong>SSH Terminal &amp; Key Management</strong>
-          <p>Interactive SSH terminal, command macros, agent forwarding, tunnels, key manager, and SSH security lock.</p>
-        </div>
-        <div class="price-item">
-          <strong>Custom file operations</strong>
-          <p>Multithreaded transfer engine, server-side SMB &amp; FTP-to-FTP copies, read-back verification, and smart conflict/space handling.</p>
-        </div>
-        <div class="price-item">
-          <strong>ZIP Password Protection</strong>
-          <p>Create password-protected ZIP archives (opening and extracting encrypted archives is free).</p>
-        </div>
-        <div class="price-item">
-          <strong>Everything Bundle</strong>
-          <p>Single one-time unlock covering SSH Terminal &amp; Key Management, Custom file operations, and ZIP Password Protection.</p>
+        <div class="grid">
+          <article class="card">
+            <div class="card-header">
+              <h3>SSH Terminal &amp; Key Management</h3>
+              <span class="badge badge-pro">One-Time</span>
+            </div>
+            <p>Interactive SSH terminal, command macros, agent forwarding, port-forwarding tunnels, Ed25519/ECDSA/RSA key manager, and biometric SSH lock.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3>Custom File Operations</h3>
+              <span class="badge badge-pro">One-Time</span>
+            </div>
+            <p>Multithreaded transfer engine, server-side SMB and FTP-to-FTP (FXP) copies, CRC32/SHA-256/XXH3 read-back verification, and smart conflict handling.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3>ZIP Password Protection</h3>
+              <span class="badge badge-pro">One-Time</span>
+            </div>
+            <p>Create password-protected ZIP archives on local or remote storage (opening and extracting existing encrypted archives is free).</p>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3>Everything Bundle</h3>
+              <span class="badge badge-pro">Best Value</span>
+            </div>
+            <p>Single one-time purchase unlocking SSH Terminal &amp; Key Management, Custom File Operations, and ZIP Password Protection together.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="privacy" class="panel" style="margin-top: 8px;">
-      <h3>Privacy &amp; Permissions</h3>
-      <p>
-        Stratum collects nothing—there are no ads, no trackers, no analytics, and no developer-operated servers. Files and credentials go only to servers you configure, and purchases are handled by Google Play. All Files Access (<code>MANAGE_EXTERNAL_STORAGE</code>) is used for browsing and managing files across storage, SD cards, and USB drives; local network access is requested only when needed by a connection.
-      </p>
+    <!-- Privacy & Permissions -->
+    <section id="privacy">
+      <div class="container">
+        <h2>Privacy &amp; Android Permissions</h2>
+        <p class="section-lead">
+          Stratum collects zero user data—there are no ads, no third-party trackers, no analytics SDKs, and no developer-operated servers. Your files and server credentials connect only to the hosts you configure, and billing is handled securely by Google Play.
+        </p>
+        <div class="card">
+          <ul>
+            <li><strong>All Files Access (<code>MANAGE_EXTERNAL_STORAGE</code>):</strong> Required to browse, move, archive, and manage files across internal storage, SD cards, and USB drives.</li>
+            <li><strong>Local Network &amp; Internet Access:</strong> Used strictly when connecting to your configured SMB, SFTP, FTP, or SSH servers.</li>
+          </ul>
+          <p class="card-link">
+            <a href="privacy.html">Read the full Stratum Privacy Policy &rarr;</a>
+          </p>
+        </div>
+      </div>
     </section>
 
-    <section class="cta-box">
-      <h2>Get Stratum on Google Play</h2>
-      <p>Available for Android phones, tablets, and ChromeOS.</p>
-      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.portablecreator.stratum" target="_blank" rel="noopener">
-        Open Google Play Listing
-      </a>
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <h2>Frequently Asked Questions</h2>
+
+        <details>
+          <summary>Does Stratum support SMB 3 encryption and signing on NAS devices?</summary>
+          <p>Yes. Stratum supports SMB 2 through SMB 3.1.1 with hardware-accelerated SMB signing enabled by default for fast, authenticated transfers with Synology, TrueNAS, Unraid, and Windows shares.</p>
+        </details>
+
+        <details>
+          <summary>Can I use SFTP with SSH keys for free?</summary>
+          <p>Yes. Connecting to SFTP servers using passwords or existing SSH keys (including keys stored on external SD cards or USB drives) is included in the free version. Generating, importing, and installing keys via the built-in Key Manager is part of the SSH Terminal &amp; Key Management unlock.</p>
+        </details>
+
+        <details>
+          <summary>Does Stratum work on Android tablets and Chromebooks?</summary>
+          <p>Yes. Stratum is designed for phones, foldables, Android tablets, and ChromeOS devices with multi-pane, multi-tab layouts and keyboard/mouse drag-and-drop support.</p>
+        </details>
+      </div>
     </section>
   </main>
 
   <footer>
-    <div class="container footer-inner">
-      <span>Stratum: Pro File Manager (<code>com.portablecreator.stratum</code>) • Contact: <a href="mailto:portablecreator@gmail.com">portablecreator@gmail.com</a></span>
-      <a href="https://play.google.com/store/apps/details?id=com.portablecreator.stratum" target="_blank" rel="noopener">
-        Google Play Store
-      </a>
+    <div class="container footer-row">
+      <div>
+        <strong>Stratum: Pro File Manager</strong> (<code>com.portablecreator.stratum</code>) •
+        <a href="privacy.html">Privacy Policy</a> •
+        <a href="mailto:portablecreator@gmail.com">portablecreator@gmail.com</a>
+      </div>
+      <div>
+        <a href="https://play.google.com/store/apps/details?id=com.portablecreator.stratum" rel="noopener">Google Play Store</a>
+      </div>
     </div>
   </footer>
 </body>
