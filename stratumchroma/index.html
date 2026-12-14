@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StratumChroma — Color-Separated SVG & Multicolor 3MF for 3D Printing</title>
+  <meta name="description" content="Turn any image into a color-separated SVG for your slicer, or a ready-to-print multicolor 3MF. StratumChroma reduces your artwork to the filament colors you choose, up to 16, with clean edges and one part per color." />
+  <link rel="canonical" href="https://portablecreator.github.io/stratumchroma" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://portablecreator.github.io/stratumchroma" />
+  <meta property="og:title" content="StratumChroma — Image to Multicolor 3MF & Slicer SVG" />
+  <meta property="og:description" content="Turn any image into a color-separated SVG for OrcaSlicer, Bambu Studio, and PrusaSlicer, or a ready-to-print multicolor 3MF up to 16 filament colors." />
+  <meta property="og:image" content="https://portablecreator.github.io/stratumchroma/app-tile-icon-300.png" />
+
+  <!-- Embedded Exact Isometric App Icon Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect x='10' y='10' width='280' height='280' rx='62' fill='%23161B26'/%3E%3Cpolygon points='150,56 234,104 150,152 66,104' fill='%23F79047'/%3E%3Cpolygon points='66,104 150,152 150,166 66,118' fill='%23F44E6B'/%3E%3Cpolygon points='234,104 150,152 150,166 234,118' fill='%23C73352'/%3E%3Cpolygon points='66,118 150,166 150,180 66,132' fill='%23F69343'/%3E%3Cpolygon points='234,118 150,166 150,180 234,132' fill='%23CA6B28'/%3E%3Cpolygon points='66,132 150,180 150,194 66,146' fill='%23F2C94C'/%3E%3Cpolygon points='234,132 150,180 150,194 234,146' fill='%23C59B27'/%3E%3Cpolygon points='66,146 150,194 150,208 66,160' fill='%2356C568'/%3E%3Cpolygon points='234,146 150,194 150,208 234,160' fill='%23399A48'/%3E%3Cpolygon points='66,160 150,208 150,222 66,174' fill='%232CC5B4'/%3E%3Cpolygon points='234,160 150,208 150,222 234,174' fill='%231A9386'/%3E%3Cpolygon points='66,174 150,222 150,236 66,188' fill='%234098E8'/%3E%3Cpolygon points='234,174 150,222 150,236 234,188' fill='%23246EB8'/%3E%3Cpolygon points='66,188 150,236 150,250 66,202' fill='%238E63E6'/%3E%3Cpolygon points='234,188 150,236 150,250 234,202' fill='%23633DB8'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            strata: {
+              bg: '#0E121A',
+              surface: '#161B26',
+              card: '#1C2230',
+              border: '#2A3346',
+              coral: '#F45D6C',
+              orange: '#F79047',
+              gold: '#F2C94C',
+              green: '#56C568',
+              teal: '#2CC5B4',
+              blue: '#4098E8',
+              purple: '#8E63E6',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#0E121A] text-slate-100 font-sans antialiased selection:bg-amber-400/30 selection:text-amber-200 overflow-x-hidden">
+
+  <!-- Reusable SVG Defs for the Exact StratumChroma App Icon -->
+  <svg width="0" height="0" class="hidden" aria-hidden="true">
+    <defs>
+      <linearGradient id="scTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FBB04B" />
+        <stop offset="55%" stop-color="#F67956" />
+        <stop offset="100%" stop-color="#F1546B" />
+      </linearGradient>
+      <linearGradient id="scTopRing" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#A8662B" />
+        <stop offset="100%" stop-color="#9A363D" />
+      </linearGradient>
+      <linearGradient id="scBannerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#F45D6C" />
+        <stop offset="20%" stop-color="#F79047" />
+        <stop offset="40%" stop-color="#F2C94C" />
+        <stop offset="60%" stop-color="#56C568" />
+        <stop offset="75%" stop-color="#2CC5B4" />
+        <stop offset="88%" stop-color="#4098E8" />
+        <stop offset="100%" stop-color="#8E63E6" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#0E121A]/85 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Identity with Exact App Icon -->
+      <a href="https://portablecreator.github.io/stratumchroma" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl shadow-lg shadow-black/40 ring-1 ring-white/10 overflow-hidden shrink-0 transition-transform duration-200 group-hover:scale-105">
+          <!-- Exact Recreation of app-tile-icon-300.png -->
+          <svg viewBox="0 0 300 300" class="w-full h-full block" role="img" aria-label="StratumChroma App Icon">
+            <rect x="0" y="0" width="300" height="300" rx="64" fill="#161B26" />
+            <!-- Top Isometric Diamond -->
+            <polygon points="150,55 235,104 150,153 65,104" fill="url(#scTopGrad)" />
+            <!-- Concentric Recessed Diamond Rings on Top Face -->
+            <polygon points="150,71 207,104 150,137 93,104" fill="none" stroke="url(#scTopRing)" stroke-width="5.5" />
+            <polygon points="150,83 186,104 150,125 114,104" fill="none" stroke="url(#scTopRing)" stroke-width="5.5" />
+            <polygon points="150,94 167,104 150,114 133,104" fill="#6F3721" />
+            <!-- Layer 1: Pink/Coral -->
+            <polygon points="65,104 150,153 150,166 65,117" fill="#F24B74" />
+            <polygon points="235,104 150,153 150,166 235,117" fill="#BD2D54" />
+            <!-- Layer 2: Orange -->
+            <polygon points="65,117 150,166 150,179 65,130" fill="#F69245" />
+            <polygon points="235,117 150,166 150,179 235,130" fill="#C46A27" />
+            <!-- Layer 3: Yellow/Gold -->
+            <polygon points="65,130 150,179 150,192 65,143" fill="#F2C84B" />
+            <polygon points="235,130 150,179 150,192 235,143" fill="#BF9726" />
+            <!-- Layer 4: Green -->
+            <polygon points="65,143 150,192 150,205 65,156" fill="#59C669" />
+            <polygon points="235,143 150,192 150,205 235,156" fill="#3B9849" />
+            <!-- Layer 5: Teal -->
+            <polygon points="65,156 150,205 150,218 65,169" fill="#2CC5B4" />
+            <polygon points="235,156 150,205 150,218 235,169" fill="#1C9185" />
+            <!-- Layer 6: Blue -->
+            <polygon points="65,169 150,218 150,231 65,182" fill="#3D96E8" />
+            <polygon points="235,169 150,218 150,231 235,182" fill="#226AB4" />
+            <!-- Layer 7: Purple -->
+            <polygon points="65,182 150,231 150,244 65,195" fill="#8C62E6" />
+            <polygon points="235,182 150,231 150,244 235,195" fill="#613CB5" />
+            <!-- Isometric "SC" Monogram on Lower Right Face -->
+            <g transform="translate(193, 181) skewY(-30) scale(0.95, 1.05)">
+              <text x="0" y="0" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-style="italic" font-size="47" letter-spacing="-1">SC</text>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-lg tracking-tight text-white">StratumChroma</span>
+            <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-amber-300 border border-slate-700">v0.5.0</span>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden sm:block">Artwork to Multicolor 3MF &amp; Slicer SVG</p>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#workflows" class="hover:text-white transition-colors">Export Modes</a>
+        <a href="#capabilities" class="hover:text-white transition-colors">Image &amp; Layers</a>
+        <a href="#features" class="hover:text-white transition-colors">All 20 Features</a>
+        <a href="#whats-new" class="hover:text-white transition-colors">What's New</a>
+        <a href="#requirements" class="hover:text-white transition-colors">Requirements</a>
+      </nav>
+
+      <!-- Action Button & Mobile Toggle -->
+      <div class="flex items-center gap-2.5">
+        <a href="#get-app" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-slate-950 bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400 hover:brightness-110 transition-all shadow-lg shadow-orange-500/20">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+          <span>Get v0.5.0</span>
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200 hover:bg-slate-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-800 bg-[#131823] px-4 py-3 space-y-1">
+      <a href="#workflows" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">Export Modes (SVG / 3MF / Depth)</a>
+      <a href="#capabilities" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">Artwork Processing &amp; Layers</a>
+      <a href="#features" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">All 20 Product Features</a>
+      <a href="#whats-new" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">What's New in 0.5.0</a>
+      <a href="#requirements" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">System Requirements &amp; Privacy</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
+    <!-- Subtle Ambient Stratum Glow -->
+    <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[54rem] h-[24rem] rounded-full opacity-20 blur-3xl" style="background: linear-gradient(90deg, #F45D6C, #F79047, #F2C94C, #56C568, #2CC5B4, #4098E8, #8E63E6);"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <!-- Left Column: Copy & App Icon Badge -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-800/80 border border-slate-700/80 text-xs font-medium text-slate-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Version 0.5.0 • Rebuilt Engine (⅓ Memory Footprint)</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-white leading-[1.1]">
+            Turn any image into a
+            <span class="bg-clip-text text-transparent bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400">color-separated SVG</span>
+            or ready-to-print
+            <span class="bg-clip-text text-transparent bg-gradient-to-r from-emerald-300 via-teal-300 to-sky-400">multicolor 3MF.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+            StratumChroma reduces your artwork to the filament colors you choose—up to <strong class="text-white font-semibold">16 colors</strong>—with clean edges and one part per color. Built for <span class="text-slate-100 font-medium">OrcaSlicer</span>, <span class="text-slate-100 font-medium">Bambu Studio</span>, and <span class="text-slate-100 font-medium">PrusaSlicer</span>.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a href="https://apps.microsoft.com/detail/9PKN94RJB7VN" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl text-sm sm:text-base font-bold text-slate-950 bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400 hover:brightness-110 transition-all shadow-xl shadow-orange-500/20">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M2 3h9v9H2V3zm11 0h9v9h-9V3zM2 14h9v9H2v-9zm11 0h9v9h-9v-9z"/></svg>
+              <span>Get on Microsoft Store</span>
+            </a>
+            <a href="ms-windows-store://pdp/?productid=9PKN94RJB7VN" data-store-protocol class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl text-sm sm:text-base font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-800 border border-slate-700 transition-colors">
+              <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              <span>Open in Store App</span>
+            </a>
+          </div>
+          <p id="heroProtocolFeedback" class="hidden text-xs text-amber-300/90 font-mono"></p>
+
+          <!-- Offline & File Support Trust Bar -->
+          <div class="pt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-400">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              100% Offline • No Account • Zero Data
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              PNG (with transparency), JPG &amp; WebP
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive StratumChroma Studio Simulator -->
+        <div class="lg:col-span-6">
+          <div class="rounded-3xl bg-[#161B26] border border-slate-700/80 shadow-2xl shadow-black/60 overflow-hidden">
+            <!-- Window Titlebar -->
+            <div class="px-4 py-3 bg-[#11151E] border-b border-slate-800 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                <span class="ml-2 text-xs font-mono text-slate-400">StratumChroma 0.5.0 — Interactive Preview</span>
+              </div>
+              <span id="simDimensions" class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-teal-300 border border-slate-700">68.0 × 68.0 × 3.2 mm</span>
+            </div>
+
+            <!-- Mode Selector Tabs -->
+            <div class="p-3 bg-[#131823] border-b border-slate-800/80 grid grid-cols-3 gap-2">
+              <button type="button" data-mode="3mf" class="sim-mode-btn px-3 py-2 rounded-xl text-xs font-semibold transition-all bg-slate-800 text-white ring-1 ring-amber-400/50">
+                3MF Multicolor
+              </button>
+              <button type="button" data-mode="svg" class="sim-mode-btn px-3 py-2 rounded-xl text-xs font-semibold transition-all text-slate-400 hover:text-white hover:bg-slate-800/60">
+                Color-Separated SVG
+              </button>
+              <button type="button" data-mode="depth" class="sim-mode-btn px-3 py-2 rounded-xl text-xs font-semibold transition-all text-slate-400 hover:text-white hover:bg-slate-800/60">
+                Depth Mode (1-Color)
+              </button>
+            </div>
+
+            <!-- Interactive Canvas / Isometric Stratum Viewport -->
+            <div class="p-5 sm:p-6 space-y-5">
+              <div class="relative rounded-2xl bg-[#0D1017] border border-slate-800 p-4 sm:p-6 flex flex-col items-center justify-center min-h-[270px]">
+                <!-- View Angle / Grid Overlay Badges -->
+                <div class="w-full flex items-center justify-between text-[11px] font-mono text-slate-400 mb-2">
+                  <span id="simModeLabel">EXPORT: 3MF (1 PART PER FILAMENT)</span>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" id="simExplodeBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors">
+                      Explode Strata
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Dynamic SVG Preview of the App Icon Cube / Slicer Layers -->
+                <div class="w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center">
+                  <svg id="interactiveStratumSvg" viewBox="0 0 300 300" class="w-full h-full overflow-visible transition-all duration-300">
+                    <!-- Rendered dynamically via JS based on active mode & filament swatches -->
+                  </svg>
+                </div>
+
+                <!-- Mode-specific helper banner -->
+                <div id="simHelperBanner" class="mt-2 w-full rounded-xl bg-slate-900/90 border border-slate-800 px-3.5 py-2.5 text-xs text-slate-300 flex items-center justify-between gap-2">
+                  <span>Opens in OrcaSlicer &amp; Bambu Studio as one object with pre-assigned filaments.</span>
+                  <span class="font-mono text-amber-300 shrink-0">.3MF</span>
+                </div>
+              </div>
+
+              <!-- Filament Palette & Color Count Controls -->
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="filamentCountRange" class="text-xs font-semibold text-slate-300">
+                    Filament Colors: <span id="filamentCountVal" class="font-mono text-amber-300">7</span> <span class="text-slate-500 font-normal">(up to 16)</span>
+                  </label>
+                  <span class="text-[11px] text-slate-400">Click swatch to toggle transparency</span>
+                </div>
+                <input id="filamentCountRange" type="range" min="2" max="7" value="7" class="w-full accent-amber-400 cursor-pointer" />
+
+                <!-- Clickable Filament Swatches -->
+                <div id="swatchContainer" class="flex flex-wrap items-center gap-2 pt-1">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Supported Slicers Strip -->
+  <section class="border-y border-slate-800/80 bg-[#121722]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Direct Slicer Compatibility</p>
+      <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-sm font-semibold text-slate-200">
+        <span class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span>
+          OrcaSlicer
+        </span>
+        <span class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          Bambu Studio
+        </span>
+        <span class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-orange-400"></span>
+          PrusaSlicer
+        </span>
+        <span class="flex items-center gap-2 text-slate-400 font-normal text-xs">
+          + Any SVG / 3MF / STL compatible slicer
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Workflows Section -->
+  <section id="workflows" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-14">
+        <span class="text-xs font-mono font-semibold uppercase tracking-widest text-amber-300">Three Ways to Print Your Artwork</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          Export clean slicer SVGs, split-part 3MFs, or single-extruder height bands.
+        </h2>
+        <p class="mt-4 text-slate-300 text-base sm:text-lg">
+          Whether you want to emboss a logo onto an existing STL in your slicer or print a standalone multicolor badge, StratumChroma prepares geometry ready for the build plate.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Card 1: SVG for your Slicer -->
+        <article class="rounded-3xl bg-[#161B26] border border-slate-800 p-7 flex flex-col justify-between hover:border-slate-700 transition-colors">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-300 mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-white">SVG for Your Slicer</h3>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+              Save an SVG with <strong class="text-white">one group per color</strong> at the exact size in millimeters—as one unified file or one SVG file per color.
+            </p>
+            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+              OrcaSlicer, Bambu Studio, and PrusaSlicer turn each group into a part with its own filament, letting you emboss artwork onto any model you already have.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-amber-300">
+            <span>Real-world mm scale</span>
+            <span>Single or Split SVGs</span>
+          </div>
+        </article>
+
+        <!-- Card 2: Multicolor 3D Model -->
+        <article class="rounded-3xl bg-[#161B26] border border-slate-800 p-7 flex flex-col justify-between hover:border-slate-700 transition-colors">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-teal-400/10 border border-teal-400/30 flex items-center justify-center text-teal-300 mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-white">Multicolor 3MF Model</h3>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+              Builds a solid 3D model with every color as its own part on its own filament—named with its color and leaving your slicer's printer settings untouched.
+            </p>
+            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+              Opens in OrcaSlicer or Bambu Studio as one object with up to <strong class="text-white">16 colors</strong> already split. Orbit, pan, and zoom Front, Back, and Iso 3D views before saving.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-teal-300">
+            <span>Up to 16 Filaments</span>
+            <span>Interactive 3D Preview</span>
+          </div>
+        </article>
+
+        <!-- Card 3: Depth Mode -->
+        <article class="rounded-3xl bg-[#161B26] border border-slate-800 p-7 flex flex-col justify-between hover:border-slate-700 transition-colors">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-purple-400/10 border border-purple-400/30 flex items-center justify-center text-purple-300 mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-white">Single-Color Depth Mode</h3>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+              No AMS, MMU, or multi-toolhead printer? <strong class="text-white">Depth mode</strong> converts each color into a distinct height band.
+            </p>
+            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+              Print in one filament at a time and follow StratumChroma's automatically generated list of filament swaps by layer height.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-purple-300">
+            <span>Single-Extruder Ready</span>
+            <span>Layer Swap List</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deep-Dive Capabilities Grid -->
+  <section id="capabilities" class="py-20 bg-[#121722] border-y border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <div class="max-w-3xl">
+        <span class="text-xs font-mono font-semibold uppercase tracking-widest text-teal-300">Engineered for Real Artwork</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          Clean boundaries from messy JPGs, multi-image layering, and instant keychain bases.
+        </h2>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8">
+        <!-- Capability 1: Clean Results from Real Artwork -->
+        <div class="rounded-3xl bg-[#161B26] border border-slate-800 p-7 sm:p-8 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 font-mono text-xs font-semibold">01 / EDGE ENGINE</span>
+            <h3 class="text-xl font-bold text-white">Clean Results from Real Artwork</h3>
+          </div>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            JPG compression and anti-aliased edges normally leave specks and ragged lines when colors are reduced. StratumChroma follows the edges in your image instead: near-identical shades merge into one filament, soft edges become crisp boundaries, stray specks are folded away, and small letters keep their inner holes.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-xs text-slate-200">4 Noise Reduction Methods (incl. Non-local means)</span>
+            <span class="px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-xs text-slate-200">Local Contrast</span>
+            <span class="px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-xs text-slate-200">Sharpen &amp; Flatten Shading</span>
+            <span class="px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-xs text-slate-200">Edge Smoothing</span>
+            <span class="px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-xs text-slate-200">Straighten Outlines</span>
+            <span class="px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-xs text-slate-200">Detail &amp; Min Line Width</span>
+          </div>
+        </div>
+
+        <!-- Capability 2: Palette & Background Control -->
+        <div class="rounded-3xl bg-[#161B26] border border-slate-800 p-7 sm:p-8 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 font-mono text-xs font-semibold">02 / FILAMENT PALETTE</span>
+            <h3 class="text-xl font-bold text-white">Pick Your Colors &amp; Clear Backgrounds</h3>
+          </div>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Set your exact filament count (2 to 16) or let StratumChroma suggest it from your artwork. Fold unwanted colors into neighboring shades, or sample an exact pixel with the <strong class="text-white">eyedropper</strong> so two swatches merge into one filament.
+          </p>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Make any color transparent in one click—globally across the model, or <strong class="text-slate-200">only where it touches the image border</strong>, so matching interior colors inside your logo remain untouched.
+          </p>
+        </div>
+
+        <!-- Capability 3: Multi-Layer Compositor -->
+        <div class="rounded-3xl bg-[#161B26] border border-slate-800 p-7 sm:p-8 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 font-mono text-xs font-semibold">03 / UP TO 8 LAYERS</span>
+            <h3 class="text-xl font-bold text-white">Front &amp; Two-Sided Layer Compositor</h3>
+          </div>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Add up to <strong class="text-white">8 images as independent layers</strong>, each with its own image processing settings and transparent colors. Merge them onto the front face, or place a second design on the <strong class="text-white">back face</strong>—automatically mirrored to align cleanly.
+          </p>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Move, scale, and rotate each layer using the interactive placement box, snapping to edges, centers, sibling images, and your own guides on millimeter rulers.
+          </p>
+        </div>
+
+        <!-- Capability 4: Keychains, Badges & Coasters -->
+        <div class="rounded-3xl bg-[#161B26] border border-slate-800 p-7 sm:p-8 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-300 font-mono text-xs font-semibold">04 / BASES &amp; SHAPES</span>
+            <h3 class="text-xl font-bold text-white">Keychains, Badges &amp; Coasters</h3>
+          </div>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Use your PNG's transparency as the model's exact outline and inner holes, or mount your artwork onto a solid base in its own filament color with custom width, height, and thickness in millimeters.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-xs text-slate-200">Rectangle</span>
+            <span class="px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-xs text-slate-200">Rounded Rectangle</span>
+            <span class="px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-xs text-slate-200">Circle</span>
+            <span class="px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-xs text-slate-200">Hexagon</span>
+            <span class="px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-xs text-slate-200">Tag</span>
+            <span class="px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-xs text-sky-300">+ Optional Keychain Ring Hole</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Complete 20-Point Feature Checklist -->
+  <section id="features" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-purple-300">Complete Capability Matrix</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+            Everything built into StratumChroma
+          </h2>
+        </div>
+        <p class="text-sm text-slate-400 max-w-md">
+          Full Undo &amp; Redo across every edit, single-file project saves with embedded artwork, and responsive viewport zoom &amp; pan.
+        </p>
+      </div>
+
+      <div id="featuresGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Populated cleanly from the 20 Product Features -->
+      </div>
+    </div>
+  </section>
+
+  <!-- What's New in Version 0.5.0 -->
+  <section id="whats-new" class="py-20 bg-[#121722] border-y border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-[#161B26] border border-slate-700/80 p-7 sm:p-10 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-800">
+          <div>
+            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-amber-300">Release Notes</span>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-white">What's New in StratumChroma 0.5.0</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono font-semibold">
+            ~66% Less Memory • Smaller Install
+          </span>
+        </div>
+
+        <ul class="mt-6 grid sm:grid-cols-2 gap-x-8 gap-y-4 text-sm text-slate-300">
+          <li class="flex items-start gap-3">
+            <span class="mt-1 w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+            <span><strong class="text-white">Rebuilt from the ground up:</strong> Produces the same models and SVGs using about a third of the memory and a smaller install footprint.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-1 w-2 h-2 rounded-full bg-orange-400 shrink-0"></span>
+            <span><strong class="text-white">Streamlined workspace layout:</strong> Layers above Model settings, per-image Properties, and a Model preview with placement box, rulers, and guides.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-1 w-2 h-2 rounded-full bg-rose-400 shrink-0"></span>
+            <span><strong class="text-white">Fluid canvas navigation:</strong> Zoom with <code class="font-mono text-xs bg-slate-800 px-1.5 py-0.5 rounded">Ctrl+wheel</code> or <code class="font-mono text-xs bg-slate-800 px-1.5 py-0.5 rounded">Ctrl +/-/0</code>; pan with wheel, middle drag, or <code class="font-mono text-xs bg-slate-800 px-1.5 py-0.5 rounded">Space+drag</code>.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-1 w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+            <span><strong class="text-white">Upgraded 3D preview:</strong> Orbit, pan, and zoom with Front, Back, and Iso presets—gracefully falling back on systems without 3D hardware while keeping saves active.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-1 w-2 h-2 rounded-full bg-teal-400 shrink-0"></span>
+            <span><strong class="text-white">Fourth noise reduction method:</strong> Added <em>Non-local means</em> denoising for cleaner edge preservation on noisy source photos.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-1 w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
+            <span><strong class="text-white">Cleaner 3MF filament exports:</strong> Each part is assigned to its own named color filament while leaving your slicer's printer profiles untouched.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-1 w-2 h-2 rounded-full bg-purple-400 shrink-0"></span>
+            <span><strong class="text-white">Faster window resizing:</strong> New projects launch directly in 3D model mode, scaling smoothly with the window without triggering redundant model rebuilds.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-1 w-2 h-2 rounded-full bg-indigo-400 shrink-0"></span>
+            <span><strong class="text-white">Reliability fixes:</strong> Solid 3D preview rendering, non-shrinking save notices, and exact millimeter dimension preservation during export.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- System Requirements & Download / Store Info -->
+  <section id="requirements" class="py-20 lg:py-28">
+    <div id="get-app" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Download / Availability Card -->
+        <div class="lg:col-span-5 rounded-3xl bg-gradient-to-b from-[#1B2232] to-[#141924] border border-slate-700/80 p-8 shadow-2xl space-y-6">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl shadow-lg ring-1 ring-white/15 overflow-hidden shrink-0">
+              <!-- App Icon SVG -->
+              <svg viewBox="0 0 300 300" class="w-full h-full block" aria-hidden="true">
+                <rect x="0" y="0" width="300" height="300" rx="64" fill="#161B26" />
+                <polygon points="150,55 235,104 150,153 65,104" fill="url(#scTopGrad)" />
+                <polygon points="150,71 207,104 150,137 93,104" fill="none" stroke="url(#scTopRing)" stroke-width="5.5" />
+                <polygon points="150,83 186,104 150,125 114,104" fill="none" stroke="url(#scTopRing)" stroke-width="5.5" />
+                <polygon points="150,94 167,104 150,114 133,104" fill="#6F3721" />
+                <polygon points="65,104 150,153 150,166 65,117" fill="#F24B74" />
+                <polygon points="235,104 150,153 150,166 235,117" fill="#BD2D54" />
+                <polygon points="65,117 150,166 150,179 65,130" fill="#F69245" />
+                <polygon points="235,117 150,166 150,179 235,130" fill="#C46A27" />
+                <polygon points="65,130 150,179 150,192 65,143" fill="#F2C84B" />
+                <polygon points="235,130 150,179 150,192 235,143" fill="#BF9726" />
+                <polygon points="65,143 150,192 150,205 65,156" fill="#59C669" />
+                <polygon points="235,143 150,192 150,205 235,156" fill="#3B9849" />
+                <polygon points="65,156 150,205 150,218 65,169" fill="#2CC5B4" />
+                <polygon points="235,156 150,205 150,218 235,169" fill="#1C9185" />
+                <polygon points="65,169 150,218 150,231 65,182" fill="#3D96E8" />
+                <polygon points="235,169 150,218 150,231 235,182" fill="#226AB4" />
+                <polygon points="65,182 150,231 150,244 65,195" fill="#8C62E6" />
+                <polygon points="235,182 150,231 150,244 235,195" fill="#613CB5" />
+                <g transform="translate(193, 181) skewY(-30) scale(0.95, 1.05)">
+                  <text x="0" y="0" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-style="italic" font-size="47" letter-spacing="-1">SC</text>
+                </g>
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-2xl font-extrabold text-white">StratumChroma</h2>
+              <p class="text-xs font-mono text-slate-400">Version 0.5.0 • Utilities &amp; Tools</p>
+            </div>
+          </div>
+
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Self-contained desktop application with its own bundled runtime—no separate Java installation required. Works completely offline with zero telemetry or account sign-in.
+          </p>
+
+          <div class="space-y-3 pt-1">
+            <a href="https://apps.microsoft.com/detail/9PKN94RJB7VN" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl text-sm font-bold text-slate-950 bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400 hover:brightness-110 transition-all shadow-lg shadow-orange-500/20">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M2 3h9v9H2V3zm11 0h9v9h-9V3zM2 14h9v9H2v-9zm11 0h9v9h-9v-9z"/></svg>
+              <span>Get it on Microsoft Store (Web)</span>
+            </a>
+            <a href="ms-windows-store://pdp/?productid=9PKN94RJB7VN" data-store-protocol class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-2xl text-sm font-semibold text-slate-200 bg-slate-800/90 hover:bg-slate-800 border border-slate-700 transition-colors">
+              <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              <span>Launch Windows Store App (9PKN94RJB7VN)</span>
+            </a>
+            <p id="cardProtocolFeedback" class="hidden text-xs text-amber-300/90 font-mono"></p>
+            <a href="mailto:portablecreator@gmail.com?subject=StratumChroma%200.5.0%20Inquiry" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold text-slate-200 bg-slate-800/90 hover:bg-slate-800 border border-slate-700 transition-colors">
+              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <span>Support: portablecreator@gmail.com</span>
+            </a>
+          </div>
+
+          <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+            <span>Offline &amp; Private by Design</span>
+            <a href="StratumChroma%20Privacy%20Statement.html" class="text-amber-300 hover:underline">Privacy Statement</a>
+          </div>
+        </div>
+
+        <!-- System Requirements Tables -->
+        <div class="lg:col-span-7 space-y-6">
+          <div>
+            <span class="text-xs font-mono font-semibold uppercase tracking-widest text-sky-300">Hardware &amp; Slicer Setup</span>
+            <h3 class="mt-1 text-2xl sm:text-3xl font-extrabold text-white">System Requirements</h3>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <!-- Minimum Hardware -->
+            <div class="rounded-3xl bg-[#161B26] border border-slate-800 p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h4 class="text-base font-bold text-white">Minimum Hardware</h4>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">Required</span>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-300">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-teal-400 font-bold">•</span>
+                  <span><strong class="text-white">OS:</strong> 64-bit Windows 10 version 1809 or newer, or Windows 11</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-teal-400 font-bold">•</span>
+                  <span><strong class="text-white">Memory:</strong> 4 GB RAM</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-teal-400 font-bold">•</span>
+                  <span><strong class="text-white">Graphics:</strong> Direct3D 9 or newer for 3D preview (if unavailable, 3D preview disables cleanly while SVG &amp; 3MF exports continue working)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-teal-400 font-bold">•</span>
+                  <span><strong class="text-white">Printing:</strong> A 3D printer and a slicer that imports SVG or 3MF files</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Recommended Hardware -->
+            <div class="rounded-3xl bg-[#161B26] border border-slate-800 p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h4 class="text-base font-bold text-white">Recommended Hardware</h4>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-400/15 text-amber-300">Optimal</span>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-300">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-amber-400 font-bold">•</span>
+                  <span><strong class="text-white">Memory:</strong> 8 GB RAM or more for the finest mesh grid, 16 colors, and multi-layer projects</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-amber-400 font-bold">•</span>
+                  <span><strong class="text-white">3D Printer:</strong> A multi-material / multicolor 3D printer (AMS, MMU, IDEX, toolchanger), or a single-extruder printer using Depth Mode</span>
+                </li>
+              </ul>
+              <div class="pt-2">
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-3.5 text-xs text-slate-400 leading-relaxed">
+                  <strong class="text-slate-200 block mb-1">Privacy Promise</strong>
+                  StratumChroma runs locally on your machine, works offline, needs no account, and collects no personal or usage data.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-[#0B0E15] py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-sm text-slate-400">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg overflow-hidden ring-1 ring-white/10">
+          <svg viewBox="0 0 300 300" class="w-full h-full block" aria-hidden="true">
+            <rect x="0" y="0" width="300" height="300" rx="64" fill="#161B26" />
+            <polygon points="150,55 235,104 150,153 65,104" fill="url(#scTopGrad)" />
+            <polygon points="65,104 150,153 150,166 65,117" fill="#F24B74" />
+            <polygon points="235,104 150,153 150,166 235,117" fill="#BD2D54" />
+            <polygon points="65,117 150,166 150,179 65,130" fill="#F69245" />
+            <polygon points="235,117 150,166 150,179 235,130" fill="#C46A27" />
+            <polygon points="65,130 150,179 150,192 65,143" fill="#F2C84B" />
+            <polygon points="235,130 150,179 150,192 235,143" fill="#BF9726" />
+            <polygon points="65,143 150,192 150,205 65,156" fill="#59C669" />
+            <polygon points="235,143 150,192 150,205 235,156" fill="#3B9849" />
+            <polygon points="65,156 150,205 150,218 65,169" fill="#2CC5B4" />
+            <polygon points="235,156 150,205 150,218 235,169" fill="#1C9185" />
+            <polygon points="65,169 150,218 150,231 65,182" fill="#3D96E8" />
+            <polygon points="235,169 150,218 150,231 235,182" fill="#226AB4" />
+            <polygon points="65,182 150,231 150,244 65,195" fill="#8C62E6" />
+            <polygon points="235,182 150,231 150,244 235,195" fill="#613CB5" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-semibold text-slate-200">StratumChroma</span>
+          <span class="mx-2 text-slate-600">•</span>
+          <a href="https://portablecreator.github.io/stratumchroma" class="text-xs font-mono text-slate-400 hover:text-slate-200">portablecreator.github.io/stratumchroma</a>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-6 text-xs">
+        <a href="https://apps.microsoft.com/detail/9PKN94RJB7VN" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Microsoft Store</a>
+        <a href="ms-windows-store://pdp/?productid=9PKN94RJB7VN" data-store-protocol class="hover:text-white transition-colors">Windows Store URI</a>
+        <a href="StratumChroma%20Privacy%20Statement.html" class="hover:text-white transition-colors">Privacy Statement</a>
+        <a href="mailto:portablecreator@gmail.com" class="hover:text-white transition-colors">portablecreator@gmail.com</a>
+        <span class="font-mono text-slate-500">v0.5.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Preview & Feature Matrix Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 0. Windows Store Protocol Feedback Helper
+      const protocolLinks = document.querySelectorAll('[data-store-protocol]');
+      const heroFeedback = document.getElementById('heroProtocolFeedback');
+      const cardFeedback = document.getElementById('cardProtocolFeedback');
+
+      protocolLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          const msg = 'Launching ms-windows-store://pdp/?productid=9PKN94RJB7VN — use "Get on Microsoft Store" if your browser blocks app protocols.';
+          [heroFeedback, cardFeedback].forEach(el => {
+            if (el) {
+              el.textContent = msg;
+              el.classList.remove('hidden');
+            }
+          });
+        });
+      });
+
+      // 1. Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
+
+      // 2. Interactive Hero Stratum Simulator
+      const filaments = [
+        { name: 'Coral Red', left: '#F24B74', right: '#BD2D54', top: '#F66D8E', visible: true },
+        { name: 'Sunset Orange', left: '#F69245', right: '#C46A27', top: '#F9AC6E', visible: true },
+        { name: 'Filament Gold', left: '#F2C84B', right: '#BF9726', top: '#F6D778', visible: true },
+        { name: 'Emerald PLA', left: '#59C669', right: '#3B9849', top: '#7ED68B', visible: true },
+        { name: 'Teal Cyan', left: '#2CC5B4', right: '#1C9185', top: '#5BD6C8', visible: true },
+        { name: 'Azure Blue', left: '#3D96E8', right: '#226AB4', top: '#68B0F0', visible: true },
+        { name: 'Royal Violet', left: '#8C62E6', right: '#613CB5', top: '#A988EE', visible: true }
+      ];
+
+      let currentMode = '3mf';
+      let activeCount = 7;
+      let isExploded = false;
+
+      const svgCanvas = document.getElementById('interactiveStratumSvg');
+      const swatchContainer = document.getElementById('swatchContainer');
+      const countRange = document.getElementById('filamentCountRange');
+      const countVal = document.getElementById('filamentCountVal');
+      const explodeBtn = document.getElementById('simExplodeBtn');
+      const modeLabel = document.getElementById('simModeLabel');
+      const helperBanner = document.getElementById('simHelperBanner');
+      const modeBtns = document.querySelectorAll('.sim-mode-btn');
+
+      function renderSwatches() {
+        swatchContainer.innerHTML = '';
+        filaments.slice(0, activeCount).forEach((fil, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-all ${
+            fil.visible
+              ? 'bg-slate-800/90 border-slate-700 text-slate-200 hover:border-slate-500'
+              : 'bg-slate-900/40 border-slate-800 text-slate-500 line-through opacity-60'
+          }`;
+          btn.innerHTML = `
+            <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:${fil.left}; ${!fil.visible ? 'opacity:0.35' : ''}"></span>
+            <span>${fil.name}</span>
+          `;
+          btn.title = `Click to ${fil.visible ? 'make transparent' : 'restore'} ${fil.name}`;
+          btn.addEventListener('click', () => {
+            fil.visible = !fil.visible;
+            renderSwatches();
+            renderPreview();
+          });
+          swatchContainer.appendChild(btn);
+        });
+      }
+
+      function renderPreview() {
+        const activeSlice = filaments.slice(0, activeCount);
+        let markup = '';
+
+        if (currentMode === 'svg') {
+          // Flat Top-Down Color-Separated SVG Paths View
+          modeLabel.textContent = 'EXPORT: COLOR-SEPARATED SVG (1 GROUP / COLOR)';
+          helperBanner.innerHTML = `
+            <span>Saves real-scale millimeter paths with one group per color for slicer embossing.</span>
+            <span class="font-mono text-amber-300 shrink-0">.SVG</span>
+          `;
+
+          const cx = 150, cy = 150;
+          const rings = activeSlice.length;
+          for (let i = 0; i < rings; i++) {
+            const fil = activeSlice[i];
+            if (!fil.visible) continue;
+            const size = 108 - i * (88 / rings);
+            const x = cx - size;
+            const y = cy - size;
+            const w = size * 2;
+            const strokeDash = isExploded ? 'stroke="#0D1017" stroke-width="3"' : 'stroke="#161B26" stroke-width="1"';
+            markup += `<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="${Math.max(4, size * 0.14)}" fill="${fil.left}" ${strokeDash} />`;
+          }
+          markup += `<text x="150" y="152" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-style="italic" font-size="34">SC</text>`;
+        } else if (currentMode === 'depth') {
+          // Single-Color Printer Height Bands View
+          modeLabel.textContent = 'EXPORT: DEPTH MODE (HEIGHT BANDS & SWAP LIST)';
+          helperBanner.innerHTML = `
+            <span>Single-extruder mode: print one filament at a time and swap at listed Z-heights.</span>
+            <span class="font-mono text-purple-300 shrink-0">Z-BANDS</span>
+          `;
+
+          const baseStartY = isExploded ? 72 : 95;
+          const stepY = isExploded ? 20 : 14;
+          activeSlice.forEach((fil, idx) => {
+            if (!fil.visible) return;
+            const y = baseStartY + idx * stepY;
+            const inset = idx * 4;
+            const leftX = 65 + inset;
+            const rightX = 235 - inset;
+            const topY = y - (48 - inset * 0.56);
+            const botY = y + (48 - inset * 0.56);
+            markup += `
+              <g>
+                <polygon points="150,${topY} ${rightX},${y} 150,${botY} ${leftX},${y}" fill="${fil.top}" stroke="#0D1017" stroke-width="1"/>
+                <polygon points="${leftX},${y} 150,${botY} 150,${botY + 11} ${leftX},${y + 11}" fill="${fil.left}" />
+                <polygon points="${rightX},${y} 150,${botY} 150,${botY + 11} ${rightX},${y + 11}" fill="${fil.right}" />
+              </g>
+            `;
+          });
+        } else {
+          // 3MF Multicolor Isometric Cube View
+          modeLabel.textContent = 'EXPORT: 3MF MULTICOLOR (1 PART PER FILAMENT)';
+          helperBanner.innerHTML = `
+            <span>Opens in OrcaSlicer &amp; Bambu Studio as one object with pre-assigned filaments.</span>
+            <span class="font-mono text-teal-300 shrink-0">.3MF</span>
+          `;
+
+          const startY = isExploded ? 78 : 104;
+          const layerH = 13;
+          const gap = isExploded ? 7 : 0;
+
+          // Top Face
+          const firstVisible = activeSlice.find(f => f.visible);
+          if (firstVisible) {
+            markup += `
+              <polygon points="150,${startY - 49} 235,${startY} 150,${startY + 49} 65,${startY}" fill="url(#scTopGrad)" />
+              <polygon points="150,${startY - 33} 207,${startY} 150,${startY + 33} 93,${startY}" fill="none" stroke="url(#scTopRing)" stroke-width="5" />
+              <polygon points="150,${startY - 21} 186,${startY} 150,${startY + 21} 114,${startY}" fill="none" stroke="url(#scTopRing)" stroke-width="5" />
+              <polygon points="150,${startY - 10} 167,${startY} 150,${startY + 10} 133,${startY}" fill="#6F3721" />
+            `;
+          }
+
+          activeSlice.forEach((fil, i) => {
+            if (!fil.visible) return;
+            const yTop = startY + i * (layerH + gap);
+            const yBot = yTop + layerH;
+            markup += `
+              <polygon points="65,${yTop} 150,${yTop + 49} 150,${yBot + 49} 65,${yBot}" fill="${fil.left}" />
+              <polygon points="235,${yTop} 150,${yTop + 49} 150,${yBot + 49} 235,${yBot}" fill="${fil.right}" />
+            `;
+          });
+
+          if (!isExploded && activeSlice.length >= 4) {
+            markup += `
+              <g transform="translate(193, 181) skewY(-30) scale(0.95, 1.05)">
+                <text x="0" y="0" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-style="italic" font-size="45" letter-spacing="-1">SC</text>
+              </g>
+            `;
+          }
+        }
+
+        svgCanvas.innerHTML = markup;
+      }
+
+      modeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentMode = btn.dataset.mode;
+          modeBtns.forEach(b => {
+            b.className = 'sim-mode-btn px-3 py-2 rounded-xl text-xs font-semibold transition-all text-slate-400 hover:text-white hover:bg-slate-800/60';
+          });
+          btn.className = 'sim-mode-btn px-3 py-2 rounded-xl text-xs font-semibold transition-all bg-slate-800 text-white ring-1 ring-amber-400/50';
+          renderPreview();
+        });
+      });
+
+      countRange.addEventListener('input', (e) => {
+        activeCount = parseInt(e.target.value, 10);
+        countVal.textContent = activeCount;
+        renderSwatches();
+        renderPreview();
+      });
+
+      explodeBtn.addEventListener('click', () => {
+        isExploded = !isExploded;
+        explodeBtn.textContent = isExploded ? 'Stack Strata' : 'Explode Strata';
+        renderPreview();
+      });
+
+      renderSwatches();
+      renderPreview();
+
+      // 3. Populate All 20 Product Features
+      const allFeatures = [
+        'Converts PNG, JPG and WebP images into color-separated SVG or multicolor 3MF for 3D printing',
+        'SVG for your slicer: one group per color at real millimeter size, or one SVG file per color',
+        '2 to 16 colors, one part and one filament per color, with count suggested from the image',
+        '3MF opens in OrcaSlicer and Bambu Studio as one object, each color on its own filament',
+        'Side-by-side preview of your original image and reduced-color result, with zoom and pan',
+        '3D preview that orbits, pans and zooms, with front, back and angled views',
+        'Make any color transparent, everywhere or only the background touching the image border',
+        'Remove a color into its neighbours, or pick an exact color with the eyedropper',
+        'Merges near-identical shades so JPG compression noise does not waste a filament',
+        'Clean edges: soft edges become crisp boundaries with no stray specks; small letters keep holes',
+        '4 noise reduction methods, local contrast, sharpen, flatten shading, edge smoothing & more per image',
+        'Up to eight images as layers: merge onto the front, or place on the back face mirrored to align',
+        'Move, scale and rotate each image with a placement box snapping to edges, centers & ruler guides',
+        'PNG transparency automatically becomes the model outline and inner holes',
+        'Shapes for keychains & badges: rectangle, rounded rectangle, circle, hexagon & tag with ring hole',
+        'Depth mode for single-color printers, with a list of filament changes by layer',
+        'Set the model width, height and thickness in millimeters',
+        'Full Undo and Redo for every change',
+        'Save and reopen projects with your images and settings in a single file',
+        'Works offline, with no account and no data collection'
+      ];
+
+      const accentColors = ['#F45D6C', '#F79047', '#F2C94C', '#56C568', '#2CC5B4', '#4098E8', '#8E63E6'];
+      const featuresGrid = document.getElementById('featuresGrid');
+      allFeatures.forEach((feat, i) => {
+        const dotColor = accentColors[i % accentColors.length];
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl bg-[#161B26] border border-slate-800/90 p-4 flex items-start gap-3 hover:border-slate-700 transition-colors';
+        card.innerHTML = `
+          <span class="mt-0.5 text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 shrink-0" style="border-left: 3px solid ${dotColor}">
+            ${String(i + 1).padStart(2, '0')}
+          </span>
+          <p class="text-xs sm:text-[13px] text-slate-300 leading-relaxed">${feat}</p>
+        `;
+        featuresGrid.appendChild(card);
+      });
+    });
+  </script>
+</body>
+</html>
