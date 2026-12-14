@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StratumStream Privacy Policy</title>
+<meta name="description" content="Privacy policy for StratumStream. No analytics, no ads, no developer servers: the app talks only to the servers and shares you add.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f7f9fa; --surface: #ffffff; --ink: #191c1e; --muted: #41484c;
+    --line: #c1c7cb; --accent: #31628d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101315; --surface: #171b1e; --ink: #e2e4e6; --muted: #a9b0b4;
+      --line: #2a2f32; --accent: #9ecaff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 2rem 1.25rem 4rem; background: var(--bg); color: var(--ink);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  main { max-width: 46rem; margin: 0 auto; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .35rem; }
+  h2 { font-size: 1.2rem; margin: 2.5rem 0 .75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+  h3 { font-size: 1rem; margin: 1.75rem 0 .5rem; }
+  .updated { color: var(--muted); margin: 0 0 1.5rem; font-size: .9rem; }
+  .lede {
+    background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    border-radius: 10px; padding: 1rem 1.15rem; margin: 0 0 1rem;
+  }
+  .lede p { margin: 0; }
+  ul { padding-left: 1.25rem; }
+  li { margin: .4rem 0; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .875em; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 4px; padding: .1em .35em; overflow-wrap: anywhere;
+  }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .94rem; }
+  th, td { text-align: left; vertical-align: top; padding: .6rem .7rem; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; }
+  a { color: var(--accent); }
+  footer { margin-top: 3rem; color: var(--muted); font-size: .875rem; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>StratumStream Privacy Policy</h1>
+<p class="updated">Effective date: 4 December 2026</p>
+
+<div class="lede"><p><strong>The short version:</strong> StratumStream collects nothing for us. There is no StratumStream account, no analytics, no crash reporting, no ads and no server run by the developer. The app talks only to the media servers, network shares and Plex account that <em>you</em> add, and keeps everything else on your device. Saved sign-ins are encrypted on the device.</p></div>
+
+<h2 id="who">Who we are</h2>
+<p>StratumStream is made by <strong>PortableCreator</strong> (“we”, “us”). This policy covers the StratumStream app for Android (<code>com.portablecreator.stratumstream</code>, from Google Play) and for Windows (from the Microsoft Store), and builds of the same source code.</p>
+
+<h2 id="what">What the app does</h2>
+<p>StratumStream is a video player. It plays video from:</p>
+<ul>
+  <li>folders on your device that you add as local libraries;</li>
+  <li>network shares you add (SMB, NFS, WebDAV, FTP or HTTP);</li>
+  <li>your own Plex, Jellyfin and Emby servers, or servers whose owners have given you access.</li>
+</ul>
+<p>We do not run any server for the app, and nothing the app does passes through us.</p>
+
+<h2 id="dont">What we don't do</h2>
+<ul>
+  <li>We don't collect any personal data. The app contains no analytics, usage statistics, crash-reporting, advertising or tracking code.</li>
+  <li>We don't sell, rent or share your data with anyone. We never receive it.</li>
+  <li>You don't need an account with us. There is nothing to sign up for.</li>
+  <li>Local libraries stay offline: the app uses only the artwork and information already in your folders and files. Nothing is looked up online.</li>
+  <li>The app doesn't ask for your location, contacts, camera, microphone, phone, messages or calendar.</li>
+  <li>The app doesn't upload, change or delete your video files. It reads them to play them.</li>
+</ul>
+
+<h2 id="data">Data the app handles</h2>
+
+<h3>Kept on your device</h3>
+<div class="scroll"><table>
+  <thead><tr><th scope="col">What</th><th scope="col">Why</th><th scope="col">How it is kept</th></tr></thead>
+  <tbody>
+    <tr><td>Sign-ins: the access tokens your Plex, Jellyfin and Emby servers give the app, your Plex account token, and the user name and password of each network share you add</td><td>So you stay signed in</td><td>Encrypted. On Android with AES-256-GCM under a key held in the Android Keystore; on Windows with Windows DPAPI, tied to your Windows user account. A copy of the file can't be opened on another device or by another Windows user.</td></tr>
+    <tr><td>Your servers: names, addresses and user ids</td><td>To reconnect to them</td><td>App's library cache (a database in the app's own storage)</td></tr>
+    <tr><td>Library cache: the libraries you add (name, type, folder or share address), the files found in them, titles, chapters, artwork addresses and basic file details (length, resolution, HDR)</td><td>To show your libraries quickly</td><td>App's library cache</td></tr>
+    <tr><td>Playback: resume points and watched marks for local files, and progress waiting to be sent to a server that was offline</td><td>To resume where you stopped and keep servers in sync</td><td>App's library cache</td></tr>
+    <tr><td>Settings</td><td>To remember your choices</td><td>A small settings file in the app's storage</td></tr>
+    <tr><td>Artwork downloaded from your servers</td><td>To show posters without downloading them again</td><td>Image cache: the app's cache folder on Android; your Windows temporary folder on Windows</td></tr>
+    <tr><td>An install identifier, created by the app the first time it starts</td><td>So your servers and Plex see this install as one device</td><td>A small file in the app's storage. It is not taken from your hardware, phone number or any account.</td></tr>
+  </tbody>
+</table></div>
+<p>Your Jellyfin and Emby passwords are sent to your server once, to sign in, and are not stored. With Plex you never type your Plex password into the app (see below).</p>
+<p>On Android, all of this is in the app's private storage. On Windows it is in <code>%APPDATA%\StratumStream</code>, apart from the image cache.</p>
+
+<h3>Sent to your own servers and shares</h3>
+<p>The app connects only to the addresses you add, or that you choose from the list it finds on your network. To those servers and shares it sends:</p>
+<ul>
+  <li><strong>Sign-in details:</strong> your user name and password (Jellyfin, Emby), or the share's user name and password (network shares).</li>
+  <li><strong>Device details:</strong> a device name (on Android, the phone or tablet model, such as “Pixel 9”; on Windows, the computer's name), the install identifier, and the app's name and version. Servers show these in their list of devices and sessions.</li>
+  <li><strong>What this device can play</strong> (video and audio formats), so the server can decide whether to convert a video for it.</li>
+  <li><strong>Browsing and search:</strong> requests for your libraries and titles, and any search text you type.</li>
+  <li><strong>Playback reports:</strong> what you play, the position, pause and stop, and watched or unwatched marks. This is how resume points and watched status stay in sync. If the same title is on more than one of your servers, the app may send these to each of them.</li>
+  <li><strong>Conversion (transcoding) requests,</strong> and a request to stop one when you stop playing.</li>
+  <li><strong>A live-updates connection,</strong> so the app hears when something changes on the server.</li>
+  <li><strong>Sign-out:</strong> when you sign out, Jellyfin and Emby are asked to end the session.</li>
+</ul>
+<p>What a server does with this is up to that server and whoever runs it. Server software usually keeps logs and watch history.</p>
+
+<h3>Sent to plex.tv (only if you add a Plex account)</h3>
+<p>Plex accounts are managed by Plex, Inc. If you add one, the app talks to <code>plex.tv</code>:</p>
+<ul>
+  <li><strong>Sign-in with a code:</strong> the app asks plex.tv for a short code, which you enter at plex.tv/link in a browser. The app then receives a token for your account. The app never sees your Plex password.</li>
+  <li><strong>With each request:</strong> the app's name (“StratumStream”), its version and the install identifier. Plex lists this under your account's Authorized Devices.</li>
+  <li><strong>What it asks:</strong> the servers your account can reach and their addresses, your account name, your Plex Home users, and, when you switch Home user, that user's PIN if you type one.</li>
+  <li><strong>Sign-out:</strong> when you sign out of the last server of a Plex account, the app asks plex.tv to remove this device from your Authorized Devices.</li>
+  <li><strong>Remote connections:</strong> when plex.tv lists them, the app may connect to your server through Plex's own addresses (<code>plex.direct</code>) or Plex's relay service, if no direct address answers.</li>
+</ul>
+<p>Plex's handling of this data is covered by Plex's own privacy policy.</p>
+
+<h3>Other connections</h3>
+<ul>
+  <li>If your server gives an image or subtitle address on another website, the app loads it from there, as a web browser would.</li>
+  <li>If you open a web link to a video in StratumStream from another app, or paste one into <strong>Network stream</strong>, the app plays it from that address.</li>
+</ul>
+<p>The app makes no other internet connections.</p>
+
+<h3>Finding servers and shares on your network</h3>
+<p>When you add a server or a share, and when a saved server needs finding again after its address changes, the app sends discovery messages on your local network: Plex's GDM, the Jellyfin and Emby discovery broadcast, and mDNS (Bonjour) for SMB, NFS, WebDAV and FTP shares. These messages stay on your local network. What is found is only shown to you, and is saved only if you add it.</p>
+
+<h2 id="permissions">Permissions (Android)</h2>
+<div class="scroll"><table>
+  <thead><tr><th scope="col">Permission</th><th scope="col">Why</th></tr></thead>
+  <tbody>
+    <tr><td>Internet (<code>INTERNET</code>)</td><td>To connect to your servers, your shares and, if you add a Plex account, plex.tv</td></tr>
+    <tr><td>Network state (<code>ACCESS_NETWORK_STATE</code>)</td><td>To notice when you change network (Wi-Fi, mobile data, VPN) and reconnect each server on the best address</td></tr>
+    <tr><td>Wi-Fi multicast (<code>CHANGE_WIFI_MULTICAST_STATE</code>)</td><td>To receive replies when looking for servers and shares on your network</td></tr>
+    <tr><td>All files access (<code>MANAGE_EXTERNAL_STORAGE</code>, Android 11 and later) or storage (<code>READ_EXTERNAL_STORAGE</code>, Android 10 and earlier)</td><td>To read the video folders you add as local libraries, with the subtitles and posters next to the videos. Asked for when you browse for a folder on this device.</td></tr>
+    <tr><td>Keep awake (<code>WAKE_LOCK</code>, added by Android's media playback library)</td><td>To keep the device awake while a video plays</td></tr>
+    <tr><td>Media playback service (<code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>)</td><td>Only when you turn on background play: to keep playing after you leave the app, with play, pause and stop in the media notification</td></tr>
+  </tbody>
+</table></div>
+<p>The Windows app runs with the access of your Windows user account. It reads the folders you add and connects to the network, as described above.</p>
+
+<h2 id="security">Storage and security</h2>
+<ul>
+  <li>Saved sign-ins are encrypted on the device (Android Keystore or Windows DPAPI) and are left out of Android's cloud backup and device-to-device transfer.</li>
+  <li>The rest of the app's data is kept in the app's own storage, protected by your device's security, and is not encrypted separately by the app.</li>
+  <li>If Android backup is turned on for your Google account, Android may include the app's settings in that backup, and nothing else: not the sign-ins, the library cache, your servers or the install identifier. Google stores it; we have no access to it.</li>
+  <li>Connections to plex.tv use HTTPS. Connections to your own servers use the address you give: an <code>https://</code> address is encrypted and its certificate is checked, while a plain <code>http://</code> address, common on home networks, is not encrypted, so others on the same network could read what is sent, including sign-ins. Use HTTPS for any server you reach over the internet. The app asks before it sends a password over plain <code>http://</code> to an address outside your home network.</li>
+  <li>Files from network shares are passed to the player through a small server inside the app that only this device can reach, on addresses that change for every file.</li>
+</ul>
+
+<h2 id="retention">Keeping and deleting your data</h2>
+<ul>
+  <li>The app keeps its data until you remove it. We hold none of it, so there is nothing for us to delete or send you.</li>
+  <li><strong>Sign out of a server:</strong> its token, its cached titles and any progress waiting to be sent are removed from the device. If the server can't be reached, it is still removed from the device, and the app tells you the server wasn't told.</li>
+  <li><strong>Remove a local library:</strong> it leaves the library cache. A share's saved user name and password stay only while another library uses that share, and are removed with the last one.</li>
+  <li><strong>Delete everything on Android:</strong> Settings › Apps › StratumStream › Storage › Clear storage, or uninstall the app.</li>
+  <li><strong>Delete everything on Windows:</strong> uninstall the app. If the folder <code>%APPDATA%\StratumStream</code> is still there afterwards, delete it; the image cache is in the <code>coil3_disk_cache</code> folder of your temporary folder (<code>%TEMP%</code>).</li>
+  <li>Data held by your servers or by Plex (watch history, devices, logs) is managed there, not by this app.</li>
+</ul>
+
+<h2 id="children">Children</h2>
+<p>StratumStream is not directed at children, and it collects no personal data from anyone, children included. What it shows comes from your own files and servers.</p>
+
+<h2 id="changes">Changes to this policy</h2>
+<p>If this policy changes, we will update this page and its effective date. If the app ever starts sending data anywhere new, this page will say so before that version is released.</p>
+
+<h2 id="contact">Contact</h2>
+<p>Questions about this policy or about how StratumStream handles data:<br>
+PortableCreator, <a href="mailto:portablecreator@gmail.com">portablecreator@gmail.com</a></p>
+
+<footer>StratumStream · PortableCreator</footer>
+</main>
+</body>
+</html>
