@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy Policy | Stratum: Pro File Manager</title>
 <meta name="description" content="Privacy policy for Stratum: Pro File Manager. No data collection, no analytics, no ads. Your files, logins and keys stay on your device.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://portablecreator.github.io/stratum/privacy.html">
+
+<!-- Open Graph / Social Sharing -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stratum: Pro File Manager">
+<meta property="og:title" content="Privacy Policy | Stratum: Pro File Manager">
+<meta property="og:description" content="Privacy policy for Stratum: Pro File Manager. No data collection, no analytics, no ads. Your files, logins and keys stay on your device.">
+<meta property="og:url" content="https://portablecreator.github.io/stratum/privacy.html">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Privacy Policy | Stratum: Pro File Manager">
+<meta name="twitter:description" content="No analytics, no ads, no crash reporting, and no developer servers. Your files and keys stay on your device.">
+
 <style>
   :root {
     --bg: #16181c;
@@ -44,17 +59,32 @@
   header {
     background: linear-gradient(170deg, #2c3138 0%, #22262b 45%, #191c20 100%);
     border-bottom: 1px solid var(--border);
-    padding: 56px 24px 44px;
+    padding: 48px 24px 44px;
   }
   .header-inner {
     max-width: 720px;
     margin: 0 auto;
   }
+  .top-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    font-size: 14px;
+  }
+  .top-nav-links {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
   .app-mark {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-bottom: 28px;
+    margin-bottom: 24px;
   }
   .app-glyph {
     width: 40px; height: 40px;
@@ -182,6 +212,13 @@
     font-size: 13.5px;
     color: var(--text-dim);
   }
+  .footer-links {
+    margin-top: 8px;
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
 
   @media (max-width: 560px) {
     body { font-size: 16px; }
@@ -199,6 +236,15 @@
 
 <header>
   <div class="header-inner">
+    <nav class="top-nav" aria-label="Breadcrumb and Page Links">
+      <a href="./">&larr; Back to Stratum Home</a>
+      <div class="top-nav-links">
+        <a href="#permissions">Permissions</a>
+        <a href="#backup">Backups</a>
+        <a href="https://play.google.com/store/apps/details?id=com.portablecreator.stratum" rel="noopener">Google Play</a>
+      </div>
+    </nav>
+
     <div class="app-mark">
       <div class="app-glyph" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -330,7 +376,7 @@
     <ul>
       <li><strong>SFTP and SSH</strong> connections are always encrypted. <strong>SMB</strong>
       traffic is encrypted when the server requires encryption; otherwise it is signed against
-      tampering (unless you turn signing off for that connection) but not encrypted.<strong>FTP is not
+      tampering (unless you turn signing off for that connection) but not encrypted. <strong>FTP is not
       encrypted</strong>: your FTP username, password and files travel in plain text, so use FTP
       only on networks you trust.</li>
       <li>A server-to-server FTP copy tells the two FTP servers you configured to send the file
@@ -480,7 +526,12 @@
 </main>
 
 <footer>
-  Stratum: Pro File Manager · PortableCreator
+  <div>Stratum: Pro File Manager · PortableCreator</div>
+  <div class="footer-links">
+    <a href="./">Home</a>
+    <a href="https://play.google.com/store/apps/details?id=com.portablecreator.stratum" rel="noopener">Google Play</a>
+    <a href="mailto:portablecreator@gmail.com">Contact</a>
+  </div>
 </footer>
 
 </body>
