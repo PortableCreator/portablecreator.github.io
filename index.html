@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PortableCreator — Apps &amp; Tools</title>
+  <meta name="description" content="Apps and tools by PortableCreator: Stratum: Pro File Manager, StratumChroma, and StratumStream." />
+  <style>
+    :root {
+      --bg: #0b111a;
+      --surface: #121b28;
+      --surface-alt: #182334;
+      --border: #24334a;
+      --text: #e6edf5;
+      --muted: #93a4b8;
+      --accent: #4da3ff;
+      --accent-hover: #74b8ff;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.92rem;
+    }
+
+    .hero {
+      padding: 64px 0 44px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3rem);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      max-width: 780px;
+      margin: 0 auto 16px;
+    }
+
+    .hero p {
+      font-size: 1.06rem;
+      color: var(--muted);
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 36px 0 72px;
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .app-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-media {
+      width: 100%;
+      aspect-ratio: 1024 / 500;
+      background-color: #161d26;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-media-placeholder {
+      width: 100%;
+      height: 100%;
+      padding: 20px 24px;
+      background: linear-gradient(135deg, #1b2430 0%, #111822 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .card-media-placeholder .banner-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .card-media-placeholder .banner-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .swatches {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .swatch {
+      width: 18px;
+      height: 8px;
+      border-radius: 3px;
+    }
+
+    .card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 20px;
+    }
+
+    .app-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .app-card h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .platform-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(77, 163, 255, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(77, 163, 255, 0.3);
+      white-space: nowrap;
+    }
+
+    .app-card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 14px;
+    }
+
+    .app-card ul {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.89rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background-color 0.15s ease;
+      text-decoration: none !important;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #071019;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">PortableCreator</div>
+      <nav class="nav-links" aria-label="Apps">
+        <a href="./stratum/">Stratum</a>
+        <a href="#stratumstream">StratumStream</a>
+        <a href="#stratumchroma">StratumChroma</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Utilities &amp; media tools by PortableCreator</h1>
+      <p>
+        Built around local control, clear workflows, and no accounts, ads, or analytics tracking.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="apps-grid">
+        <article id="stratum" class="app-card">
+          <div>
+            <div class="card-media">
+              <img src="./assets/stratum-feature-graphic.png" alt="Stratum: Pro File Manager — Multi-tab, Encrypted Vault, Zip &amp; SSH" />
+            </div>
+            <div class="card-body">
+              <div>
+                <div class="app-top">
+                  <h2>Stratum: Pro File Manager</h2>
+                  <span class="platform-pill">Android &bull; ChromeOS</span>
+                </div>
+                <p>
+                  Private file manager for NAS, SMB, SFTP &amp; FTP shares, with an encrypted vault, custom transfer options, and an SSH/SFTP terminal with tunnels and key management.
+                </p>
+                <ul>
+                  <li>Local storage, SD cards, USB drives, SMB, SFTP &amp; FTP</li>
+                  <li>AES-256-GCM Vault and optional one-time Pro unlocks</li>
+                  <li>No ads, no trackers, no account</li>
+                </ul>
+              </div>
+              <div class="card-actions">
+                <a class="btn btn-primary" href="./stratum/">Stratum Page</a>
+                <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.portablecreator.stratum" target="_blank" rel="noopener">Google Play</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article id="stratumstream" class="app-card">
+          <div>
+            <div class="card-media">
+              <img src="./assets/stratumstream-feature-graphic.png" alt="StratumStream — Every video you own. One player. This device, Network shares, Plex, Jellyfin, Emby" />
+            </div>
+            <div class="card-body">
+              <div>
+                <div class="app-top">
+                  <h2>StratumStream</h2>
+                  <span class="platform-pill">Android</span>
+                </div>
+                <p>
+                  Play videos from this device, network shares, and Plex, Jellyfin, or Emby servers in one place—with unified continue watching, direct play first, and LGPL-2.1-or-later licensing.
+                </p>
+                <ul>
+                  <li>Local folders, SMB, NFS, WebDAV, FTP &amp; HTTP shares</li>
+                  <li>Plex, Jellyfin &amp; Emby support with Media3 and libmpv</li>
+                  <li>No account with us, no ads, no analytics, no tracking</li>
+                </ul>
+              </div>
+              <div class="card-actions">
+                <a class="btn btn-secondary" href="mailto:portablecreator@gmail.com?subject=StratumStream">Contact Support</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article id="stratumchroma" class="app-card">
+          <div>
+            <div class="card-media">
+              <div class="card-media-placeholder" aria-label="StratumChroma — Color-separated SVG and multicolor 3MF for 3D printing">
+                <span class="banner-title">StratumChroma</span>
+                <span class="banner-sub">Color-separated SVG &amp; multicolor 3MF &bull; Up to 16 filaments</span>
+                <div class="swatches" aria-hidden="true">
+                  <span class="swatch" style="background:#4da3ff;"></span>
+                  <span class="swatch" style="background:#e0c068;"></span>
+                  <span class="swatch" style="background:#57a773;"></span>
+                  <span class="swatch" style="background:#8a6fdf;"></span>
+                  <span class="swatch" style="background:#d97b43;"></span>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div>
+                <div class="app-top">
+                  <h2>StratumChroma</h2>
+                  <span class="platform-pill">Windows &bull; Linux</span>
+                </div>
+                <p>
+                  Turn any image into a color-separated SVG for your slicer, or a ready-to-print multicolor 3MF—reducing artwork to up to 16 filament colors with clean edges.
+                </p>
+                <ul>
+                  <li>Color-separated SVG export or multicolor 3MF (up to 16 colors)</li>
+                  <li>Up to 8 image layers, keychain/badge shapes, and depth mode</li>
+                  <li>Works offline, with no account and no data collection</li>
+                </ul>
+              </div>
+              <div class="card-actions">
+                <a class="btn btn-secondary" href="mailto:portablecreator@gmail.com?subject=StratumChroma">Contact Support</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>PortableCreator &bull; <a href="mailto:portablecreator@gmail.com">portablecreator@gmail.com</a></span>
+      <span><a href="./stratum/">Stratum</a> &bull; <a href="./stratum/privacy.html">Stratum Privacy</a></span>
+    </div>
+  </footer>
+</body>
+</html>
