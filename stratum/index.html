@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stratum: Pro File Manager — SMB, SFTP, Encrypted Vault &amp; SSH for Android &amp; ChromeOS</title>
-  <meta name="description" content="Private dual-pane file manager for Android, tablets, and ChromeOS. Connect to NAS, SMB, SFTP, and FTP shares, secure files in an AES-256 encrypted vault, and run SSH terminals and tunnels. No ads, no trackers, no subscriptions." />
+  <title>Stratum: Pro File Manager for SMB, SFTP, FTP &amp; SSH</title>
+  <meta name="description" content="Private dual-pane file manager for Android, tablets and ChromeOS. NAS, SMB, SFTP and FTP shares, an AES-256 encrypted vault, and SSH tunnels." />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
   <meta name="keywords" content="Android file manager, SMB file manager Android, SFTP client Android, encrypted file vault Android, SSH terminal Android, dual pane file manager, ChromeOS file manager, NAS file browser" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://portablecreator.github.io/stratum/" />
@@ -12,17 +13,19 @@
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Stratum: Pro File Manager" />
-  <meta property="og:title" content="Stratum: Pro File Manager — SMB, SFTP, Encrypted Vault &amp; SSH" />
+  <meta property="og:title" content="Stratum: Pro File Manager for SMB, SFTP, Encrypted Vault &amp; SSH" />
   <meta property="og:description" content="Private dual-pane file manager for Android, tablets, and ChromeOS with SMB 3.1.1, SFTP, FTP, AES-256-GCM encrypted vault, and SSH tunnels. No ads or subscriptions." />
   <meta property="og:url" content="https://portablecreator.github.io/stratum/" />
-  <meta property="og:image" content="../assets/stratum-feature-graphic.png" />
+  <meta property="og:image" content="https://portablecreator.github.io/assets/stratum-feature-graphic.png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="500" />
   <meta property="og:image:alt" content="Stratum: Pro File Manager feature graphic showing file management, network shares, and encrypted vault capabilities" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Stratum: Pro File Manager — Android, Tablet &amp; ChromeOS" />
+  <meta name="twitter:title" content="Stratum: Pro File Manager for Android, Tablets &amp; ChromeOS" />
   <meta name="twitter:description" content="Manage local storage, NAS/SMB/SFTP shares, AES-256 encrypted vaults, and SSH tunnels with one-time unlocks and zero tracking." />
-  <meta name="twitter:image" content="../assets/stratum-feature-graphic.png" />
+  <meta name="twitter:image" content="https://portablecreator.github.io/assets/stratum-feature-graphic.png" />
 
   <!-- Structured Data (Schema.org) -->
   <script type="application/ld+json">
@@ -34,7 +37,7 @@
     "applicationCategory": "UtilitiesApplication",
     "identifier": "com.portablecreator.stratum",
     "url": "https://portablecreator.github.io/stratum/",
-    "image": "../assets/stratum-feature-graphic.png",
+    "image": "https://portablecreator.github.io/assets/stratum-feature-graphic.png",
     "downloadUrl": "https://play.google.com/store/apps/details?id=com.portablecreator.stratum",
     "description": "Private dual-pane file manager for Android phones, tablets, and ChromeOS supporting NAS, SMB, SFTP, and FTP shares, an on-device AES-256-GCM encrypted vault, and an optional SSH/SFTP terminal with port forwarding.",
     "offers": {
@@ -46,7 +49,7 @@
     "featureList": [
       "Dual-pane and multi-tab file workspace",
       "SMB 2 to 3.1.1, SFTP, and FTP network storage client",
-      "Hardware-accelerated SMB signing and SSH key authentication",
+      "SMB signing on the device's hardware crypto, and SSH key authentication",
       "On-device AES-256-GCM encrypted vault with Android Keystore",
       "Multithreaded background copy engine with SHA-256 and XXH3 verification",
       "Interactive SSH terminal, command macros, and port forwarding tunnels",
@@ -54,8 +57,7 @@
     ],
     "author": {
       "@type": "Organization",
-      "name": "PortableCreator",
-      "email": "portablecreator@gmail.com"
+      "name": "PortableCreator"
     }
   }
   </script>
@@ -80,7 +82,16 @@
 
     * { box-sizing: border-box; }
 
-    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+
+    section[id] { scroll-margin-top: 5rem; }
+
+    a:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent-hover);
+      outline-offset: 2px;
+    }
 
     body {
       margin: 0;
@@ -92,6 +103,7 @@
 
     a { color: var(--accent); text-decoration: none; }
     a:hover { color: var(--accent-hover); text-decoration: underline; }
+    footer a, .card a, details a { text-decoration: underline; }
 
     .container {
       width: 100%;
@@ -379,7 +391,7 @@
         <a href="#unlocks">One-Time Unlocks</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="#faq">FAQ</a>
-        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.portablecreator.stratum" rel="noopener">Get it on Google Play</a>
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.portablecreator.stratum&amp;referrer=utm_source%3Dwebsite" rel="noopener">Get it on Google Play</a>
       </nav>
     </div>
   </header>
@@ -396,18 +408,20 @@
         </div>
         <h1>Private Android &amp; ChromeOS File Manager for NAS, SMB, SFTP, FTP &amp; Encrypted Vaults</h1>
         <p>
-          Manage internal phone storage, SD cards, USB OTG drives, and remote network shares in a fast dual-pane workspace—complete with hardware-accelerated SMB signing, an AES-256-GCM encrypted vault, a multithreaded transfer engine, and an integrated SSH terminal with port forwarding.
+          Manage internal phone storage, SD cards, USB OTG drives, and remote network shares in a dual-pane workspace. SMB is signed using your phone's hardware crypto, files can go into an AES-256-GCM encrypted vault, transfers run in the background, and an SSH terminal with port forwarding is built in.
         </p>
         <div class="cta-group">
-          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.portablecreator.stratum" rel="noopener">Install on Google Play</a>
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.portablecreator.stratum&amp;referrer=utm_source%3Dwebsite" rel="noopener">Get it on Google Play</a>
           <a class="btn" href="#features">Explore Features</a>
-          <a class="btn" href="#unlocks">View One-Time Unlocks</a>
         </div>
         <div class="hero-media">
           <img
             src="../assets/stratum-feature-graphic.png"
             alt="Stratum: Pro File Manager feature graphic showcasing local storage, SMB and SFTP network shares, encrypted vault, and SSH tools"
+            width="1024"
+            height="500"
             loading="eager"
+            fetchpriority="high"
           />
         </div>
       </div>
@@ -418,7 +432,7 @@
       <div class="container">
         <h2>Core &amp; Power-User Capabilities</h2>
         <p class="section-lead">
-          Built for local and remote file workflows across Android phones, large-screen tablets, and Chromebooks—with permanent one-time unlocks instead of recurring subscriptions.
+          Built for local and remote file workflows across Android phones, large-screen tablets, and Chromebooks, with permanent one-time unlocks instead of recurring subscriptions.
         </p>
 
         <div class="grid">
@@ -450,7 +464,7 @@
               <span class="badge badge-free">Free</span>
             </div>
             <p>
-              Encrypt sensitive files on-device with AES-256-GCM backed by keys in the Android Keystore. Unlock with biometrics or PIN and stream media on demand without leaving decrypted copies on disk.
+              Encrypt sensitive files on-device with AES-256-GCM backed by keys in the Android Keystore. Unlock with biometrics or PIN. Files are decrypted only as they're read.
             </p>
           </article>
 
@@ -460,7 +474,7 @@
               <span class="badge badge-pro">Premium</span>
             </div>
             <ul>
-              <li><strong>Free queue tools:</strong> Reorderable transfer queue with pause, resume, cancel, undo, free-space checks, MD5/SHA-256 checksums, and instant same-drive moves.</li>
+              <li><strong>Free queue tools:</strong> Reorderable transfer queue with pause, resume, cancel and undo, plus free-space checks. Same-drive moves rename files into place and need no free space. MD5 and SHA-256 checksums are in a file's properties.</li>
               <li><strong>Custom file operations (Premium):</strong> Multithreaded transfers, server-side SMB copies, FTP-to-FTP (FXP) transfers, read-back verification (CRC32, SHA-256, XXH3), and conflict set-aside / paste-what-fits.</li>
             </ul>
           </article>
@@ -567,12 +581,12 @@
       <div class="container">
         <h2>Privacy &amp; Android Permissions</h2>
         <p class="section-lead">
-          Stratum collects zero user data—there are no ads, no third-party trackers, no analytics SDKs, and no developer-operated servers. Your files and server credentials connect only to the hosts you configure, and billing is handled securely by Google Play.
+          Stratum collects no user data. There are no ads, no third-party trackers, no analytics SDKs, and no developer-operated servers. Your files and server credentials connect only to the hosts you configure, and billing is handled securely by Google Play.
         </p>
         <div class="card">
           <ul>
             <li><strong>All Files Access (<code>MANAGE_EXTERNAL_STORAGE</code>):</strong> Required to browse, move, archive, and manage files across internal storage, SD cards, and USB drives.</li>
-            <li><strong>Local Network &amp; Internet Access:</strong> Used strictly when connecting to your configured SMB, SFTP, FTP, or SSH servers.</li>
+            <li><strong>Local Network &amp; Internet Access:</strong> Used to connect to the SMB, SFTP, FTP and SSH servers you configure, to run SSH tunnels and the local streaming proxy that plays network media in other apps, and to reach Google Play for purchases.</li>
           </ul>
           <p class="card-link">
             <a href="privacy.html">Read the full Stratum Privacy Policy &rarr;</a>
@@ -588,7 +602,7 @@
 
         <details>
           <summary>Does Stratum support SMB 3 encryption and signing on NAS devices?</summary>
-          <p>Yes. Stratum supports SMB 2 through SMB 3.1.1 with hardware-accelerated SMB signing enabled by default for fast, authenticated transfers with Synology, TrueNAS, Unraid, and Windows shares.</p>
+          <p>Yes. Stratum supports SMB 2 through SMB 3.1.1. Traffic is encrypted when the server requires it, and otherwise signed by default using your phone's hardware crypto.</p>
         </details>
 
         <details>
@@ -598,7 +612,7 @@
 
         <details>
           <summary>Does Stratum work on Android tablets and Chromebooks?</summary>
-          <p>Yes. Stratum is designed for phones, foldables, Android tablets, and ChromeOS devices with multi-pane, multi-tab layouts and keyboard/mouse drag-and-drop support.</p>
+          <p>Yes. Stratum is designed for phones, foldables, Android tablets, and ChromeOS devices with multi-pane, multi-tab layouts and drag-and-drop between panes.</p>
         </details>
       </div>
     </section>
@@ -612,7 +626,7 @@
         <a href="mailto:portablecreator@gmail.com">portablecreator@gmail.com</a>
       </div>
       <div>
-        <a href="https://play.google.com/store/apps/details?id=com.portablecreator.stratum" rel="noopener">Google Play Store</a>
+        <a href="https://play.google.com/store/apps/details?id=com.portablecreator.stratum&amp;referrer=utm_source%3Dwebsite" rel="noopener">Get it on Google Play</a>
       </div>
     </div>
   </footer>
