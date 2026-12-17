@@ -351,12 +351,13 @@
       <li><strong>Terminal:</strong> what you type and what the server prints go only between your
       device and that server. Command history is kept in memory for each terminal tab (up to 100
       lines) and is never saved to storage.</li>
-      <li><strong>Terminal macros</strong> are saved in Stratum's settings on the device, without
-      encryption, and are included in Android's backup if you have it on (see
-      <a href="#backup">Backups</a>). Do not put passwords in a macro.</li>
+      <li><strong>Terminal macros</strong> are saved on the device, without encryption, in their
+      own store that Android's backup and device-to-device transfer leave out. They don't come
+      back on a restore or a new device. Even so, do not put passwords in a macro.</li>
       <li><strong>Known hosts:</strong> the first time you connect to an SSH or SFTP server,
       Stratum records its address and public host key in its private storage. Later connections
-      to that server are refused if its key changes, until you choose to forget the old key.</li>
+      to that server are refused if its key changes, until you choose to forget the old key.
+      They are not included in Android's backup or device-to-device transfer.</li>
       <li><strong>Agent forwarding</strong> is off unless you turn it on for a connection, and it
       offers only the keys you mark for forwarding. While the session is open the server can ask
       Stratum to sign with those keys; the private keys themselves are never sent.</li>
@@ -497,10 +498,10 @@
   <section id="backup">
     <h2>Backups</h2>
     <p>If Android backup is turned on for your device, Android may copy Stratum's settings
-    (such as theme, view options and terminal macros) and its list of known SSH hosts to your
-    Google account, and restore them on a new device. This is Android's backup service, not a
-    Stratum server, and you control it in Android's settings. Saved connections, passwords, SSH
-    keys and the Vault are excluded from backup and device-to-device transfer.</p>
+    (such as theme and view options) to your Google account, and restore them on a new device.
+    This is Android's backup service, not a Stratum server, and you control it in Android's
+    settings. Saved connections, passwords, SSH keys, the Vault, terminal macros and the list of
+    known SSH hosts are excluded from backup and device-to-device transfer.</p>
   </section>
 
   <section id="retention">

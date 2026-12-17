@@ -31,36 +31,63 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Stratum: Pro File Manager",
-    "operatingSystem": "Android, ChromeOS",
-    "applicationCategory": "UtilitiesApplication",
-    "identifier": "com.portablecreator.stratum",
-    "url": "https://portablecreator.github.io/stratum/",
-    "image": "https://portablecreator.github.io/assets/stratum-feature-graphic.png",
-    "downloadUrl": "https://play.google.com/store/apps/details?id=com.portablecreator.stratum",
-    "description": "Private dual-pane file manager for Android phones, tablets, and ChromeOS supporting NAS, SMB, SFTP, and FTP shares, an on-device AES-256-GCM encrypted vault, and an optional SSH/SFTP terminal with port forwarding.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD",
-      "description": "Free core file manager with optional one-time in-app unlocks (no subscriptions)."
-    },
-    "featureList": [
-      "Dual-pane and multi-tab file workspace",
-      "SMB 2 to 3.1.1, SFTP, and FTP network storage client",
-      "SMB signing on the device's hardware crypto, and SSH key authentication",
-      "On-device AES-256-GCM encrypted vault with Android Keystore",
-      "Multithreaded background copy engine with SHA-256 and XXH3 verification",
-      "Interactive SSH terminal, command macros, and port forwarding tunnels",
-      "Storage analyzer, duplicate finder, and regex batch renamer"
-    ],
-    "author": {
-      "@type": "Organization",
-      "name": "PortableCreator"
-    }
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Stratum: Pro File Manager",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Android, ChromeOS",
+        "url": "https://github.io",
+        "installUrl": "https://google.com",
+        "downloadUrl": "https://google.com",
+        "image": "https://github.io",
+        "screenshot": "https://github.io",
+        "description": "Dual-pane Android and ChromeOS file manager for local storage, NAS shares (SMB 2 to 3.1.1), SFTP, FTP, encrypted vaults, and SSH tunnels.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "PortableCreator",
+          "url": "https://portablecreator.github.io/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Stratum support SMB 3 encryption and signing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, it supports SMB 2 through 3.1.1 with required encryption and default hardware-crypto signing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use SFTP with SSH keys for free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, connecting with passwords or existing SSH keys on local or external storage is included in the free tier."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Stratum work on tablets and Chromebooks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, it supports phones, foldables, Android tablets, and ChromeOS with multi-pane layouts."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
+
 
   <style>
     :root {
