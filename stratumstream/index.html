@@ -166,32 +166,27 @@
 
         <!-- Platform Store Badges -->
         <div id="download" class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-          <!-- Google Play Link -->
-          <a
-            href="https://play.google.com/store/apps/details?id=com.portablecreator.stratumstream"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full sm:w-auto flex items-center justify-center gap-3 rounded-2xl border border-white/15 bg-[#131822] px-5 py-3.5 text-left hover:border-sky-400/50 hover:bg-[#1A2130] transition-all shadow-xl"
-          >
+          <!-- Google Play Button (listing opens with 1.0) -->
+          <button onclick="showStoreNotice('Google Play (Android)', 'StratumStream comes to Google Play with version 1.0.')" class="w-full sm:w-auto flex items-center justify-center gap-3 rounded-2xl border border-white/15 bg-[#131822] px-5 py-3.5 text-left hover:border-sky-400/50 hover:bg-[#1A2130] transition-all shadow-xl">
             <svg class="h-7 w-7 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
               <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
             </svg>
             <div>
-              <div class="text-[10px] font-medium uppercase tracking-wider text-slate-400">Android App on</div>
+              <div class="text-[10px] font-medium uppercase tracking-wider text-slate-400">Coming with 1.0 · Android</div>
               <div class="text-sm font-bold text-white">Google Play</div>
             </div>
-          </a>
+          </button>
 
-          <!-- Microsoft Store Button -->
-          <button onclick="showStoreNotice('Microsoft Store (Windows 10/11)', 'StratumStream for Windows 10 & 11 (x64 & ARM64) comes to the Microsoft Store with version 0.3.1, with automatic Windows HDR switching and media keys.')" class="w-full sm:w-auto flex items-center justify-center gap-3 rounded-2xl border border-white/15 bg-[#131822] px-5 py-3.5 text-left hover:border-amber-400/50 hover:bg-[#1A2130] transition-all shadow-xl">
+          <!-- Microsoft Store Link -->
+          <a href="https://apps.microsoft.com/detail/9NDZD1W8D1WZ" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto flex items-center justify-center gap-3 rounded-2xl border border-white/15 bg-[#131822] px-5 py-3.5 text-left hover:border-amber-400/50 hover:bg-[#1A2130] transition-all shadow-xl">
             <svg class="h-7 w-7 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
               <path d="M2 3h9v9H2V3zm11 0h9v9h-9V3zM2 14h9v7H2v-7zm11 0h9v7h-9v-7z"/>
             </svg>
             <div>
-              <div class="text-[10px] font-medium uppercase tracking-wider text-slate-400">Coming soon · Windows 10/11</div>
+              <div class="text-[10px] font-medium uppercase tracking-wider text-slate-400">Windows 10/11 app on</div>
               <div class="text-sm font-bold text-white">Microsoft Store</div>
             </div>
-          </button>
+          </a>
         </div>
       </div>
 
