@@ -76,7 +76,7 @@
 </nav>
 
 <h1>StratumStream Privacy Policy</h1>
-<p class="updated">Effective date: 4 December 2026</p>
+<p class="updated">Effective date: 2 January 2027</p>
 
 <div class="lede"><p><strong>The short version:</strong> StratumStream collects nothing for us. There is no StratumStream account, no analytics, no crash reporting, no ads and no server run by the developer. The app talks only to the media servers, network shares and Plex account that <em>you</em> add, and keeps everything else on your device. Saved sign-ins are encrypted on the device.</p></div>
 
@@ -155,6 +155,9 @@
 <h3>Finding servers and shares on your network</h3>
 <p>When you add a server or a share, and when a saved server needs finding again after its address changes, the app sends discovery messages on your local network: Plex's GDM, the Jellyfin and Emby discovery broadcast, and mDNS (Bonjour) for SMB, NFS, WebDAV and FTP shares. These messages stay on your local network. What is found is only shown to you, and is saved only if you add it.</p>
 
+<h3>Finding video folders on this device</h3>
+<p>When you tap Scan this device, the app looks for folders with videos in your device's storage: each storage volume on Android, each drive except network drives on Windows. It reads folder and file names only and doesn't open the files. Nothing it finds leaves your device. The list is gone when you leave the page, and only the folders you add as libraries are saved. The app never scans without that tap.</p>
+
 <h2 id="permissions">Permissions (Android)</h2>
 <div class="scroll"><table>
   <thead><tr><th scope="col">Permission</th><th scope="col">Why</th></tr></thead>
@@ -162,12 +165,12 @@
     <tr><td>Internet (<code>INTERNET</code>)</td><td>To connect to your servers, your shares and, if you add a Plex account, plex.tv</td></tr>
     <tr><td>Network state (<code>ACCESS_NETWORK_STATE</code>)</td><td>To notice when you change network (Wi-Fi, mobile data, VPN) and reconnect each server on the best address</td></tr>
     <tr><td>Wi-Fi multicast (<code>CHANGE_WIFI_MULTICAST_STATE</code>)</td><td>To receive replies when looking for servers and shares on your network</td></tr>
-    <tr><td>All files access (<code>MANAGE_EXTERNAL_STORAGE</code>, Android 11 and later) or storage (<code>READ_EXTERNAL_STORAGE</code>, Android 10 and earlier)</td><td>To read the video folders you add as local libraries, with the subtitles and posters next to the videos. Asked for when you browse for a folder on this device.</td></tr>
+    <tr><td>All files access (<code>MANAGE_EXTERNAL_STORAGE</code>, Android 11 and later) or storage (<code>READ_EXTERNAL_STORAGE</code>, Android 10 and earlier)</td><td>To read the video folders you add as local libraries, with the subtitles and posters next to the videos, and to look for video folders when you tap Scan this device. Asked for when you browse for a folder or start a scan.</td></tr>
     <tr><td>Keep awake (<code>WAKE_LOCK</code>, added by Android's media playback library)</td><td>To keep the device awake while a video plays</td></tr>
     <tr><td>Media playback service (<code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>)</td><td>Only when you turn on background play: to keep playing after you leave the app, with play, pause and stop in the media notification</td></tr>
   </tbody>
 </table></div>
-<p>The Windows app runs with the access of your Windows user account. It reads the folders you add and connects to the network, as described above.</p>
+<p>The Windows app runs with the access of your Windows user account. It reads the folders you add, looks through your drives when you tap Scan this device, and connects to the network, as described above.</p>
 
 <h2 id="security">Storage and security</h2>
 <ul>
